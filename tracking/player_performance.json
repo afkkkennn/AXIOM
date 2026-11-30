@@ -1,34 +1,34 @@
 {
-  "registered": 2262,
-  "observed_appearances": 1258,
-  "not_observed": 498,
-  "pending": 506,
+  "registered": 2442,
+  "observed_appearances": 1464,
+  "not_observed": 590,
+  "pending": 388,
   "by_stat": {
     "Pts": {
-      "mae": 4.522533038378221,
-      "interval_coverage": 0.8600953895071543
+      "mae": 4.524865836987168,
+      "interval_coverage": 0.860655737704918
     },
     "REB": {
-      "mae": 1.8654455497297944,
-      "interval_coverage": 0.8648648648648649
+      "mae": 1.853564533207266,
+      "interval_coverage": 0.8668032786885246
     },
     "AST": {
-      "mae": 1.340588347845396,
-      "interval_coverage": 0.8871224165341812
+      "mae": 1.3369054863696346,
+      "interval_coverage": 0.889344262295082
     },
     "3PM": {
-      "mae": 0.9316444826436766,
-      "interval_coverage": 0.9205087440381559
+      "mae": 0.9169734647158992,
+      "interval_coverage": 0.9262295081967213
     },
     "PRA": {
-      "mae": 5.873468656342139,
-      "interval_coverage": 0.8203497615262321
+      "mae": 5.8578417423563796,
+      "interval_coverage": 0.819672131147541
     }
   },
   "note": "Not observed does not establish DNP; team final and published player data required",
   "player_data_source": {
-    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/56d2bb16235765cea3baeaa6c951258172ebcfc4/nba/player_box/parquet/player_box_2027.parquet",
-    "git_blob": "8b2142a31b260893ece468b002e21f59b86d9d9e",
-    "sha256": "4bf35d7eda212d22aeb2bebdaa21dea8cee6d2f37eecf845ed877e9125d29597"
+    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/25a868dd098d69f0fa73c1949dfa5dc4d3cc4196/nba/player_box/parquet/player_box_2027.parquet",
+    "git_blob": "122edf8b1fdf943aeebc237759145a57d1cae52b",
+    "sha256": "43952c68b81da524517e8ce25c450d00bb39c8edc7c2d70d04bb326e346ed02e"
   }
 }

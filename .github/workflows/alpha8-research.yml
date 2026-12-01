@@ -1,0 +1,61 @@
+name: Alpha.8 isolated research
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: alpha8-research-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'writer' }}
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.sha || 'research/alpha8-live-validation' }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+  collect:
+    if: github.event_name != 'pull_request'
+    needs: tests
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/alpha8-live-validation
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run isolated forecasts and settle finals
+        run: |
+          mkdir -p tracking/alpha8
+          python -m axiom.live --shadow --record --ledger tracking/alpha8/team_predictions.csv --out tracking/alpha8/team_run
+          python -m axiom.alpha8_settle
+          python -m axiom.alpha8_players
+          if [ -f tracking/alpha8/market_quotes.csv ] && [ -f tracking/alpha8/team_predictions.csv ] && [ -f tracking/alpha8/actual_results.csv ]; then
+            python -m axiom.market_live --quotes tracking/alpha8/market_quotes.csv --forecasts tracking/alpha8/team_predictions.csv --actual tracking/alpha8/actual_results.csv --out tracking/alpha8/market_performance.json
+          fi
+      - name: Append research records only
+        run: |
+          git config user.name "axiom-research[bot]"
+          git config user.email "axiom-research[bot]@users.noreply.github.com"
+          git add -- tracking/alpha8
+          if ! git diff --cached --quiet; then
+            git commit -m "Record isolated prospective Alpha.8 research"
+            git push origin HEAD:refs/heads/research/alpha8-live-validation
+          fi

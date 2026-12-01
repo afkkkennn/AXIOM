@@ -33,8 +33,21 @@ def run():
         a['PRA']=a.Pts+a.REB+a.AST
         a=a.melt(id_vars=['game_id','player_id','Team'],value_vars=STATS+['PRA'],var_name='stat',value_name='actual')
         m=f.merge(a,on=['game_id','player_id','stat'],validate='many_to_one')
-        m=m[m.team.eq(m.Team)]
+        confirmed=OUT/'actual_results.csv'
+        final_ids=set(pd.read_csv(confirmed,dtype={'game_id':str}).game_id) if confirmed.exists() else set()
+        m=m[m.team.eq(m.Team)&m.game_id.isin(final_ids)]
         (OUT/'prop_performance.json').write_text(json.dumps(evaluate(m),indent=2)+'\n')
+    if (OUT/'rotations.csv').exists():
+        f=pd.read_csv(OUT/'rotations.csv',dtype={'game_id':str,'player_id':str})
+        confirmed=OUT/'actual_results.csv'
+        final_ids=set(pd.read_csv(confirmed,dtype={'game_id':str}).game_id) if confirmed.exists() else set()
+        a=actual.assign(game_id='espn:'+actual.game_id.map(key),player_id=actual['Player ID'].map(key))
+        m=f.merge(a[['game_id','player_id','Team','Min']],on=['game_id','player_id'],validate='many_to_one')
+        m=m[m.team.eq(m.Team)&m.game_id.isin(final_ids)]
+        observed=m[m.conditional_minutes.notna()]
+        perf={'registered':len(f),'observed_appearances':len(m),'conditional_minutes_mae':float((observed.conditional_minutes-observed.Min).abs().mean()) if len(observed) else None,
+              'conditional_sample':len(observed),'warning':'Unobserved rows are not confirmed DNP; cannot score unconditional availability yet'}
+        (OUT/'rotation_performance.json').write_text(json.dumps(perf,indent=2)+'\n')
     current=current[current.Date<today]
     if not games:return
     if current.empty or (today-current.Date.max()).days>3:raise ValueError('Stale player boxes')
@@ -89,6 +102,8 @@ def run():
                 except ValueError as e:skips.append({'game_id':g['game_id'],'team':team,'reason':str(e)})
             recent=current[current.Team.eq(team)]
             eligible=set(recent[recent.Date>=today-pd.Timedelta(days=21)]['Player ID'].map(key))
+            latest_team=hist.drop_duplicates('pid',keep='last').set_index('pid').Team
+            eligible={p for p in eligible if latest_team.get(p)==team}
             for pid in set(roster)&eligible&set(h):
                 if len(h[pid])<5 or statuses.get(pid)=='out':continue
                 mi,pr=conditional_projection(h[pid],o.get(opp,[]),league)

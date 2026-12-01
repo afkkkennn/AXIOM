@@ -1,5 +1,5 @@
 {
-  "props_generated": 14868,
+  "props_generated": 15708,
   "rotations_generated": 0,
   "skips": [
     {
@@ -181,6 +181,16 @@
       "game_id": "espn:401910083",
       "team": "SAC",
       "reason": "No fresh report; no injury adjustment"
+    },
+    {
+      "game_id": "espn:401910084",
+      "team": "LAC",
+      "reason": "No fresh report; no injury adjustment"
+    },
+    {
+      "game_id": "espn:401910084",
+      "team": "MIN",
+      "reason": "No fresh report; no injury adjustment"
     }
   ],
   "source": {
@@ -208,7 +218,7 @@
       "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-data/1ff9c2512b77aa7d3d1b0a338fde0ae2a844a56c/nba_stats/injury_report/parquet/injury_report_2027.parquet",
       "git_blob": "8b8650211632a1ff5b9c312c4a79d42597d4a8a2",
       "sha256": "526d9b2f641c25681dbabba1e372ba57c7f4c058da6737893288d147331dbd79",
-      "retrieved_at_utc": "2026-12-01T15:27:30.061100+00:00"
+      "retrieved_at_utc": "2026-12-01T15:34:01.048192+00:00"
     }
   ],
   "warning": "Conditional props; rotation proxy not added to champion"

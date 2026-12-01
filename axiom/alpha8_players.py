@@ -10,6 +10,7 @@ from axiom.historical import fetch,normalize,player_benchmark
 from axiom.official_injuries import source,index_reports,snapshot
 from axiom.rotation_shadow import rotation_inputs,simulate_rotation,STATUS_PROB
 from axiom.prop_calibration import fit_calibration,probabilities,evaluate
+from axiom.live_injury_report import collect as collect_official, save as save_official, player_key, name_key
 
 OUT=Path('tracking/alpha8')
 def append_rows(path,rows,keys):
@@ -65,29 +66,54 @@ def run():
     o={t:g[['Min',*STATS]].to_numpy(float)[-200:] for t,g in hist.groupby('Opp')}
     league=hist[['Min',*STATS]].to_numpy(float)[-3000:]
     rosters={}
-    try:
-        raw=source(season,'injury_report',manifest,dynamic=True);idx=index_reports(raw)
-    except (requests.RequestException,ValueError,KeyError) as e:
-        idx={};skips.append({'reason':'Injury archive unavailable: '+type(e).__name__})
+    for team in sorted({g[k] for g in games for k in ('home','away')}):
+        try:
+            rr=get(ROSTER.format(team=ESPN_ABBR.get(team,team).lower()))
+            rosters[team]=roster_players(rr.json())
+        except (requests.RequestException,ValueError,KeyError):
+            rosters[team]={}
+    report=collect_official(games,rosters,dt.datetime.now(UTC))
+    save_official(report)
+    coverage={(r['game_id'],r['team']):r for r in report['coverage']}
+    official_rows={}
+    for r in report['records']:
+        official_rows.setdefault((r['game_id'],r['team']),[]).append(r)
+    idx={}
+    if report['status']!='captured':
+        try:
+            raw=source(season,'injury_report',manifest,dynamic=True);idx=index_reports(raw)
+        except (requests.RequestException,ValueError,KeyError) as e:
+            skips.append({'reason':'Injury archive unavailable: '+type(e).__name__})
     for g in games:
         for team,opp in [(g['home'],g['away']),(g['away'],g['home'])]:
-            if team not in rosters:
-                try:
-                    rr=get(ROSTER.format(team=ESPN_ABBR.get(team,team).lower()))
-                    rosters[team]=roster_players(rr.json())
-                except (requests.RequestException,ValueError,KeyError):
-                    rosters[team]={}
-            roster=rosters[team]
-            snap=snapshot(idx,g['date'],g['home'],g['away'],team,pd.Timestamp(now))
-            statuses={}
-            if snap is not None and pd.Timestamp(now)-snap.report.max()<=pd.Timedelta(hours=8):
-                for r in snap.dropna(subset=['person_id','current_status']).itertuples():
-                    s=str(r.current_status).lower()
-                    if s in STATUS_PROB:statuses[key(r.person_id)]=s
-            else:
-                skips.append({'game_id':g['game_id'],'team':team,'reason':'No fresh report; no injury adjustment'})
-            # Rotation scenarios require a fresh report and sufficient matched players.
-            if snap is not None and pd.Timestamp(now)-snap.report.max()<=pd.Timedelta(hours=8):
+            roster=rosters[team];statuses={};report_at=None;unmatched=0;fresh=False
+            pair=(g['game_id'],team);cov=coverage.get(pair)
+            if cov and cov['submission']=='submitted':
+                report_at=pd.Timestamp(cov['report_at_utc'])
+                fresh=pd.Timestamp(dt.datetime.now(UTC))-report_at<=pd.Timedelta(hours=8)
+                for r in official_rows.get(pair,[]):
+                    if r['player_id'] is not None:statuses[r['player_id']]=r['status']
+                    else:unmatched+=1
+            elif report['status']!='captured':
+                cutoff=pd.Timestamp(dt.datetime.now(UTC))
+                snap=snapshot(idx,g['date'],g['home'],g['away'],team,cutoff)
+                if snap is not None and cutoff-snap.report.max()<=pd.Timedelta(hours=8):
+                    report_at=snap.report.max();fresh=True
+                    names={}
+                    for pid,n in roster.items():names.setdefault(name_key(n),[]).append(pid)
+                    for r in snap.dropna(subset=['report_player_name','current_status']).itertuples():
+                        st=str(r.current_status).lower()
+                        if st not in STATUS_PROB:continue
+                        hits=names.get(player_key(str(r.report_player_name)),[])
+                        if len(hits)==1:statuses[hits[0]]=st
+                        else:unmatched+=1
+            if not fresh:
+                statuses={}
+                skips.append({'game_id':g['game_id'],'team':team,'reason':'No fresh submitted report; no injury adjustment'})
+            # Unknown player identities cannot silently become healthy.
+            if fresh and unmatched:
+                skips.append({'game_id':g['game_id'],'team':team,'reason':'Unmatched report identities','count':unmatched})
+            if fresh and not unmatched:
                 try:
                     b,c,i,ap=rotation_inputs(current,roster,team,today)
                     known={p:s for p,s in statuses.items() if p in b}
@@ -98,7 +124,7 @@ def run():
                         for pid,values in scenario['players'].items():
                             rotations.append(dict(game_id=g['game_id'],player_id=pid,team=team,
                                 created_at_utc=ts.isoformat(),tipoff_at_utc=g['tipoff'].isoformat(),
-                                report_at_utc=snap.report.max().isoformat(),**values,
+                                report_at_utc=report_at.isoformat(),**values,
                                 team_margin_proxy=scenario['margin_proxy_mean'],infeasible_count=scenario['infeasible_count']))
                 except ValueError as e:skips.append({'game_id':g['game_id'],'team':team,'reason':str(e)})
             recent=current[current.Team.eq(team)]

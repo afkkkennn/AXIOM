@@ -41,6 +41,8 @@ jobs:
           python-version: '3.11'
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Verify exact collector checkout
+        run: python -m pytest -q
       - name: Run isolated forecasts and settle finals
         run: |
           mkdir -p tracking/alpha8

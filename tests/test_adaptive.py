@@ -7,7 +7,7 @@ from axiom.settle import paired_adaptive_metrics
 def raw_games():
     rows=[]
     for i in range(8):
-        for home,away,hp,ap in [('BOS','NYK',110+i,100),('LAL','GSW',105,102+i)]:
+        for home,away,hp,ap in [('BOS','NYK',110+i,100),('LAL','GSW',115,102+i)]:
             for t,o,pts,venue in [(home,away,hp,'vs.'),(away,home,ap,'@')]:
                 rows.append({'Date':pd.Timestamp('2025-10-21')+pd.Timedelta(days=i),
                     'Season':2026,'Team':t,'Match up':f'{t} {venue} {o}',

@@ -1,0 +1,13 @@
+{
+  "settled_forecasts": 0,
+  "unsettled_forecasts": 54,
+  "by_model": {},
+  "paired_injury_comparison": {
+    "matched_games": 0,
+    "status": "awaiting paired actual results"
+  },
+  "paired_adaptive_comparison": {
+    "matched_games": 0,
+    "status": "awaiting paired actual results"
+  }
+}

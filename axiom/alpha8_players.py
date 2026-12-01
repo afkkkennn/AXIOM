@@ -36,6 +36,7 @@ def run():
         confirmed=OUT/'actual_results.csv'
         final_ids=set(pd.read_csv(confirmed,dtype={'game_id':str}).game_id) if confirmed.exists() else set()
         m=m[m.team.eq(m.Team)&m.game_id.isin(final_ids)]
+        if len(m):append_rows(OUT/'prop_outcomes.csv',m[['game_id','player_id','stat','actual']].drop_duplicates().to_dict('records'),['game_id','player_id','stat'])
         (OUT/'prop_performance.json').write_text(json.dumps(evaluate(m),indent=2)+'\n')
     if (OUT/'rotations.csv').exists():
         f=pd.read_csv(OUT/'rotations.csv',dtype={'game_id':str,'player_id':str})
@@ -111,7 +112,7 @@ def run():
                 if ts>=g['tipoff']:continue
                 for stat,mean in zip(STATS+['PRA'],list(pr)+[pr[:3].sum()]):
                     for threshold,prob in probabilities(models,stat,float(mean)).items():
-                        props.append(dict(game_id=g['game_id'],player_id=pid,team=team,stat=stat,
+                        props.append(dict(game_id=g['game_id'],player_id=pid,player_name=roster[pid],team=team,stat=stat,
                             threshold=threshold,probability=prob,conditional_mean=float(mean),expected_minutes=mi,
                             status=statuses.get(pid,'UNVERIFIED'),created_at_utc=ts.isoformat(),
                             tipoff_at_utc=g['tipoff'].isoformat(),model_version='alpha.8-conditional-calibration'))

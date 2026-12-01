@@ -36,7 +36,7 @@ def append_many(path, rows, now=None):
             reader=csv.DictReader(f)
             if reader.fieldnames!=FIELDS:raise ValueError('Unexpected ledger schema')
             if any(r['forecast_id'] in ids for r in reader):raise ValueError('Duplicate forecast ID')
-        if not old.endswith(b'\\n'):raise ValueError('Incomplete ledger row')
+        if not old.endswith(b'\n'):raise ValueError('Incomplete ledger row')
     fd,temp=tempfile.mkstemp(dir=path.parent,prefix=path.name+'.')
     try:
         with os.fdopen(fd,'wb') as f:f.write(old)

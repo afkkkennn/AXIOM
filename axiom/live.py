@@ -13,7 +13,7 @@ from sklearn.linear_model import Ridge,LogisticRegression
 from axiom.historical import fetch,normalize,team_features,HASHES,MODELS,REPO,TEAMS,ALIASES
 from axiom.ingest import git_blob_sha
 from axiom.simulation import score_draws,summarize_scores
-from axiom.ledger import append
+from axiom.ledger import append, append_many
 from axiom.adaptive import enriched_features, fit_candidate, predict_candidate, MODEL as SHADOW, CONTROL
 
 ET=ZoneInfo('America/New_York')
@@ -108,7 +108,7 @@ def main():
                 if pair_ids & ids and not pair_ids <= ids:
                     raise ValueError('Incomplete existing shadow pair; investigate without retrospective backfill')
                 if a.record and not pair_ids & ids:
-                    for rec in pair:append(a.ledger,rec,ts);ids.add(rec['forecast_id'])
+                    append_many(a.ledger,pair,ts);ids.update(pair_ids)
                 published.extend(pair)
     report={'status':'ok','generated_at_utc':now.isoformat(),'source_manifest':manifest,'forecasts':published,'skipped':skipped,'warning':'No validated injury adjustments. Do not label these high confidence solely from win probability.'}
     (out/'forecasts.json').write_text(json.dumps(report,indent=2));print(json.dumps({'status':'ok','latest_box_score_date':str(latest.date()),'forecasts':published,'skipped':skipped},indent=2))

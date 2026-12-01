@@ -15,3 +15,10 @@ Run python -m pytest -q. For promotion, collect at least 300 new matched games a
 
 ## Pending work
 Official injury feed and rotation validation remain separate alpha.7 research; no injury model promoted. Improve actual game availability, schedule-aware fatigue, data cutoff timestamps, atomic paired writes, timestamped matched market evaluation, and player appearance/minutes and prop threshold calibration. Data coverage and sources must be checked before claims. No automatic scheduled deployment in this branch.
+
+## Operational research extension
+- Isolated `tracking/alpha8/` ledgers; default production ledger is not touched by the research workflow. The research runner first executes the full test suite. No automatic model promotion.
+- Rotation: historical participation and conditional minutes, cap-constrained 240-minute scenarios, fresh archived injury reports, explicit skipped scenarios and noncausal production proxy. The proxy is not a learned team-margin adjustment; do not inject it into production.
+- Player threshold probabilities: fixed integer thresholds, 2025 residuals and 2026 isotonic calibration, prospective appearance-conditional settlement. The rotation model remains separate to avoid using an incompatible calibration. No DNP-as-zero inference.
+- Market: optional `tracking/alpha8/market_quotes.csv`, paired moneyline quotes with game ID, bookmaker, provenance URL and pre-forecast UTC timestamps. No live feed credentials provided; no claim of verified quote origin or edge. Spread, total and prop market comparison remain pending.
+- Run `python -m pytest -q` before collecting. A scheduled workflow must be present on the default branch to run automatically; the draft PR is not a deployment of the experimental model.

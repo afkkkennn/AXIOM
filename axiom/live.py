@@ -14,6 +14,7 @@ from axiom.historical import fetch,normalize,team_features,HASHES,MODELS,REPO,TE
 from axiom.ingest import git_blob_sha
 from axiom.simulation import score_draws,summarize_scores
 from axiom.ledger import append
+from axiom.adaptive import enriched_features, fit_candidate, predict_candidate, MODEL as SHADOW, CONTROL
 
 ET=ZoneInfo('America/New_York')
 UTC=dt.timezone.utc
@@ -61,13 +62,14 @@ def train_models(f):
     res=np.column_stack([va.margin.to_numpy()-vmargin,va.total.to_numpy()-tm.predict(va[['rolling_total']])])
     return m,sigma,cal,tm,res
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--ledger',default='tracking/predictions.csv');p.add_argument('--out',default='reports/live_forecast');p.add_argument('--record',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--ledger',default='tracking/predictions.csv');p.add_argument('--out',default='reports/live_forecast');p.add_argument('--record',action='store_true');p.add_argument('--shadow',action='store_true',help='Record separately identified matched alpha.8 research forecasts');a=p.parse_args()
     out=Path(a.out);out.mkdir(parents=True,exist_ok=True);now=dt.datetime.now(UTC);today=pd.Timestamp(now.astimezone(ET).date());season=today.year+(today.month>=7)
     games=schedule(now);manifest=[];published=[];skipped=[]
     if not games:
         (out/'forecasts.json').write_text(json.dumps({'status':'no_upcoming_regular_season_games','generated_at':now.isoformat(),'forecasts':[]},indent=2));print('No eligible games');return
     hist=pd.concat([normalize(fetch(y,'team_box',manifest),y,'team_box') for y in HASHES],ignore_index=True)
     f,_=team_features(hist);m,s,cal,tm,res=train_models(f)
+    candidate=fit_candidate(enriched_features(hist)[0]) if a.shadow else None
     current=current_teams(season,manifest);current=current[current.Date<today]
     latest=current.Date.max()
     if pd.isna(latest) or (today-latest).days>3:raise ValueError(f'Current team data stale or missing: {latest}')
@@ -83,10 +85,12 @@ def main():
             valid.append(g)
         if not valid:continue
         placeholder=pd.DataFrame([r for g in valid for r in dummy_pair(g,season)])
-        f,_=team_features(pd.concat([all_actual[all_actual.Date<date],placeholder],ignore_index=True))
+        raw=pd.concat([all_actual[all_actual.Date<date],placeholder],ignore_index=True)
+        f,_=(enriched_features(raw) if a.shadow else team_features(raw))
         x=f[f.date==date].copy()
         if len(x)!=len(valid):raise ValueError('Unexpected pregame feature rows')
         margin=m.predict(x[MODELS['ensemble']]);praw=expit(margin/(.6*s));prob=cal.predict_proba(logit(np.clip(praw,1e-6,1-1e-6)).reshape(-1,1))[:,1];total=tm.predict(x[['rolling_total']])
+        sm,st,sp=predict_candidate(candidate,x) if a.shadow else (None,None,None)
         for i,row in enumerate(x.itertuples()):
             g=next(z for z in valid if z['home']==row.home and z['away']==row.away)
             ts=dt.datetime.now(UTC)
@@ -97,6 +101,15 @@ def main():
             summary=summarize_scores(score_draws(margin[i],total[i],prob[i],res,seed=42))
             published.append({**record,**summary,'latest_box_score_date':str(latest.date()),'recorded_at_utc':ts.isoformat() if a.record and fid not in ids else None,'already_recorded':fid in ids})
             if a.record and fid not in ids:append(a.ledger,record,ts);ids.add(fid)
+            if a.shadow:
+                pair=[{**record,'forecast_id':g['game_id']+':'+CONTROL,'model_version':CONTROL,'notes':'Matched alpha.6 control; same inputs and cutoff as alpha.8'},
+                      {**record,'forecast_id':g['game_id']+':'+SHADOW,'model_version':SHADOW,'home_probability':float(sp[i]),'projected_margin':float(sm[i]),'projected_total':float(st[i]),'notes':'Experimental alpha.8; recent form, efficiency, pace and recency-weighted fitting; no confirmed injuries'}]
+                pair_ids={r['forecast_id'] for r in pair}
+                if pair_ids & ids and not pair_ids <= ids:
+                    raise ValueError('Incomplete existing shadow pair; investigate without retrospective backfill')
+                if a.record and not pair_ids & ids:
+                    for rec in pair:append(a.ledger,rec,ts);ids.add(rec['forecast_id'])
+                published.extend(pair)
     report={'status':'ok','generated_at_utc':now.isoformat(),'source_manifest':manifest,'forecasts':published,'skipped':skipped,'warning':'No validated injury adjustments. Do not label these high confidence solely from win probability.'}
     (out/'forecasts.json').write_text(json.dumps(report,indent=2));print(json.dumps({'status':'ok','latest_box_score_date':str(latest.date()),'forecasts':published,'skipped':skipped},indent=2))
 if __name__=='__main__':main()

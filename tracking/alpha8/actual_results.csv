@@ -1,0 +1,9 @@
+game_id,home_score,away_score,source_url,verified_at_utc
+espn:401910068,107,124,https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910068,2026-12-02T15:08:05.816620+00:00
+espn:401910069,103,97,https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910069,2026-12-02T15:08:05.865994+00:00
+espn:401910070,105,100,https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910070,2026-12-02T15:08:05.910221+00:00
+espn:401910071,123,117,https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910071,2026-12-02T15:08:06.000463+00:00
+espn:401910072,119,114,https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910072,2026-12-02T15:08:06.049191+00:00
+espn:401910073,94,104,https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910073,2026-12-02T15:08:06.127193+00:00
+espn:401910074,104,113,https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910074,2026-12-02T15:08:06.169701+00:00
+espn:401910075,110,114,https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910075,2026-12-02T15:08:06.217692+00:00

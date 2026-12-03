@@ -1,117 +1,7 @@
 {
-  "props_generated": 11564,
+  "props_generated": 4004,
   "rotations_generated": 0,
   "skips": [
-    {
-      "game_id": "espn:401910076",
-      "team": "DET",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910076",
-      "team": "MEM",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910077",
-      "team": "PHI",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910077",
-      "team": "DEN",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910078",
-      "team": "BOS",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910078",
-      "team": "CHA",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910079",
-      "team": "DAL",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910079",
-      "team": "ORL",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910080",
-      "team": "MIL",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910080",
-      "team": "NYK",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910081",
-      "team": "NOP",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910081",
-      "team": "LAL",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910082",
-      "team": "OKC",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910082",
-      "team": "BKN",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910085",
-      "team": "ATL",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910085",
-      "team": "IND",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910088",
-      "team": "SAS",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910088",
-      "team": "TOR",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910083",
-      "team": "PHX",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910083",
-      "team": "SAC",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910084",
-      "team": "LAC",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401910084",
-      "team": "MIN",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
     {
       "game_id": "espn:401910086",
       "team": "MIA",
@@ -141,10 +31,30 @@
       "game_id": "espn:401910089",
       "team": "UTA",
       "reason": "No fresh submitted report; no injury adjustment"
+    },
+    {
+      "game_id": "espn:401909450",
+      "team": "ATL",
+      "reason": "No fresh submitted report; no injury adjustment"
+    },
+    {
+      "game_id": "espn:401909450",
+      "team": "PHI",
+      "reason": "No fresh submitted report; no injury adjustment"
+    },
+    {
+      "game_id": "espn:401909451",
+      "team": "DAL",
+      "reason": "No fresh submitted report; no injury adjustment"
+    },
+    {
+      "game_id": "espn:401909451",
+      "team": "SAS",
+      "reason": "No fresh submitted report; no injury adjustment"
     }
   ],
   "source": {
-    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/4589b9742a86a0864bb5837bb38f4906f66fbc52/nba/player_box/parquet/player_box_2027.parquet",
+    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/6e2f10892ba1dac645cc1cb8ab7e2723b3bbeba5/nba/player_box/parquet/player_box_2027.parquet",
     "git_blob": "539ce13ed1989078db0b9ab5497179d07e752d54",
     "sha256": "387c0691b6b7df3113457fb899df59c395285ea694d4fb0993ef06ecce7f296b"
   },
@@ -165,10 +75,10 @@
       "git_blob": "121dcfd61ab4221c357e142d18b73a1cec14723c"
     },
     {
-      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-data/5fed393c752d1191c94416312fe29235b82376af/nba_stats/injury_report/parquet/injury_report_2027.parquet",
-      "git_blob": "ec1e7dbcb40db2f94ef92bd62e7aa7efeb510a60",
-      "sha256": "20a61d749aa0ede76b23b3ccee3df14ee752deb27c6dc3ac671d73c93b3f5ded",
-      "retrieved_at_utc": "2026-12-02T15:08:47.101441+00:00"
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-data/1f46c73e3928f27e363fa0a867c22ae09291e386/nba_stats/injury_report/parquet/injury_report_2027.parquet",
+      "git_blob": "03edebd5ca0a83a395f1bbf96f6fafcf699780a8",
+      "sha256": "33fdb7df713ca293bb5994dfa617c63addec9471b2cc4557c1c268e1440e6074",
+      "retrieved_at_utc": "2026-12-03T19:34:24.603895+00:00"
     }
   ],
   "warning": "Conditional props; rotation proxy not added to champion"

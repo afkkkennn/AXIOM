@@ -1,6 +1,6 @@
 {
   "status": "ok",
-  "generated_at_utc": "2026-12-04T13:27:35.839411+00:00",
+  "generated_at_utc": "2026-12-05T15:35:07.428802+00:00",
   "source_manifest": [
     {
       "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/e4a0559bf034cdcea9f896889bdfbeb4fab0bf61/nba/team_box/parquet/team_box_2020.parquet",
@@ -38,119 +38,13 @@
       "git_blob": "bbbf029793b85be3eb7d90cb548f97204dd31b22"
     },
     {
-      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/4b0fdf1577b7599eece7c3d26159676f4786b7ad/nba/team_box/parquet/team_box_2027.parquet",
-      "git_blob": "a06fa0124482fea6fba9175bbee88690eaecbd31",
-      "sha256": "7bb06e447c43792cd70f5cbfedd91e8c0579a1521a83bf36fa2140f620b86e43",
-      "retrieved_at_utc": "2026-12-04T13:27:57.979990+00:00"
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/0fdbcd3f44d4337102fc8264db13323aa90e33a3/nba/team_box/parquet/team_box_2027.parquet",
+      "git_blob": "01a26f86db272c3d1f55b87deaa18defcea6bc0b",
+      "sha256": "76b129ea859ce322ea486b8ed5d2e5595478e45e29d2f86ee14fc88abe90574f",
+      "retrieved_at_utc": "2026-12-05T15:35:38.080380+00:00"
     }
   ],
   "forecasts": [
-    {
-      "forecast_id": "espn:401909450:alpha.6-calibrated-live",
-      "tipoff_at_utc": "2026-12-05T00:00:00+00:00",
-      "game_id": "espn:401909450",
-      "model_version": "alpha.6-calibrated-live",
-      "home": "ATL",
-      "away": "PHI",
-      "home_probability": 0.5960825501509637,
-      "projected_margin": 3.17994227973334,
-      "projected_total": 225.0930977110715,
-      "data_as_of_utc": "2026-12-04T13:27:35.839411+00:00",
-      "notes": "Team-only baseline; official injury/lineup data unverified; all same-day scores excluded; may omit recent results",
-      "simulation_home_win": 0.605,
-      "home_mean": 114.2282,
-      "away_mean": 111.0979,
-      "margin_p10_p90": [
-        -15.0,
-        20.0
-      ],
-      "total_p10_p90": [
-        201.0,
-        249.0
-      ],
-      "latest_box_score_date": "2026-12-01",
-      "recorded_at_utc": null,
-      "already_recorded": true
-    },
-    {
-      "forecast_id": "espn:401909450:alpha.8-matched-control",
-      "tipoff_at_utc": "2026-12-05T00:00:00+00:00",
-      "game_id": "espn:401909450",
-      "model_version": "alpha.8-matched-control",
-      "home": "ATL",
-      "away": "PHI",
-      "home_probability": 0.5960825501509637,
-      "projected_margin": 3.17994227973334,
-      "projected_total": 225.0930977110715,
-      "data_as_of_utc": "2026-12-04T13:27:35.839411+00:00",
-      "notes": "Matched alpha.6 control; same inputs and cutoff as alpha.8"
-    },
-    {
-      "forecast_id": "espn:401909450:alpha.8-adaptive-shadow",
-      "tipoff_at_utc": "2026-12-05T00:00:00+00:00",
-      "game_id": "espn:401909450",
-      "model_version": "alpha.8-adaptive-shadow",
-      "home": "ATL",
-      "away": "PHI",
-      "home_probability": 0.6070539445917931,
-      "projected_margin": 3.1415853053724705,
-      "projected_total": 224.32053400752235,
-      "data_as_of_utc": "2026-12-04T13:27:35.839411+00:00",
-      "notes": "Experimental alpha.8; recent form, efficiency, pace and recency-weighted fitting; no confirmed injuries"
-    },
-    {
-      "forecast_id": "espn:401909451:alpha.6-calibrated-live",
-      "tipoff_at_utc": "2026-12-05T02:30:00+00:00",
-      "game_id": "espn:401909451",
-      "model_version": "alpha.6-calibrated-live",
-      "home": "DAL",
-      "away": "SAS",
-      "home_probability": 0.2833955707444558,
-      "projected_margin": -6.253015683600534,
-      "projected_total": 225.78109216991322,
-      "data_as_of_utc": "2026-12-04T13:27:35.839411+00:00",
-      "notes": "Team-only baseline; official injury/lineup data unverified; all same-day scores excluded; may omit recent results",
-      "simulation_home_win": 0.2753,
-      "home_mean": 109.2397,
-      "away_mean": 116.8952,
-      "margin_p10_p90": [
-        -25.0,
-        10.0
-      ],
-      "total_p10_p90": [
-        202.0,
-        250.0
-      ],
-      "latest_box_score_date": "2026-12-01",
-      "recorded_at_utc": null,
-      "already_recorded": true
-    },
-    {
-      "forecast_id": "espn:401909451:alpha.8-matched-control",
-      "tipoff_at_utc": "2026-12-05T02:30:00+00:00",
-      "game_id": "espn:401909451",
-      "model_version": "alpha.8-matched-control",
-      "home": "DAL",
-      "away": "SAS",
-      "home_probability": 0.2833955707444558,
-      "projected_margin": -6.253015683600534,
-      "projected_total": 225.78109216991322,
-      "data_as_of_utc": "2026-12-04T13:27:35.839411+00:00",
-      "notes": "Matched alpha.6 control; same inputs and cutoff as alpha.8"
-    },
-    {
-      "forecast_id": "espn:401909451:alpha.8-adaptive-shadow",
-      "tipoff_at_utc": "2026-12-05T02:30:00+00:00",
-      "game_id": "espn:401909451",
-      "model_version": "alpha.8-adaptive-shadow",
-      "home": "DAL",
-      "away": "SAS",
-      "home_probability": 0.3010495750355017,
-      "projected_margin": -6.321530933041912,
-      "projected_total": 225.19047788699345,
-      "data_as_of_utc": "2026-12-04T13:27:35.839411+00:00",
-      "notes": "Experimental alpha.8; recent form, efficiency, pace and recency-weighted fitting; no confirmed injuries"
-    },
     {
       "forecast_id": "espn:401909452:alpha.6-calibrated-live",
       "tipoff_at_utc": "2026-12-06T00:30:00+00:00",
@@ -158,25 +52,25 @@
       "model_version": "alpha.6-calibrated-live",
       "home": "DET",
       "away": "BOS",
-      "home_probability": 0.5399675190126644,
-      "projected_margin": 1.5398609090972872,
-      "projected_total": 215.34429241023804,
-      "data_as_of_utc": "2026-12-04T13:27:35.839411+00:00",
+      "home_probability": 0.5431580381451909,
+      "projected_margin": 1.631915646594194,
+      "projected_total": 213.59378741670957,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
       "notes": "Team-only baseline; official injury/lineup data unverified; all same-day scores excluded; may omit recent results",
-      "simulation_home_win": 0.549,
-      "home_mean": 108.3805,
-      "away_mean": 107.1605,
+      "simulation_home_win": 0.5522,
+      "home_mean": 107.632,
+      "away_mean": 106.2002,
       "margin_p10_p90": [
         -17.0,
-        18.0
+        19.0
       ],
       "total_p10_p90": [
-        192.0,
-        239.0
+        190.0,
+        237.0
       ],
-      "latest_box_score_date": "2026-12-01",
-      "recorded_at_utc": "2026-12-04T13:28:23.957433+00:00",
-      "already_recorded": false
+      "latest_box_score_date": "2026-12-04",
+      "recorded_at_utc": null,
+      "already_recorded": true
     },
     {
       "forecast_id": "espn:401909452:alpha.8-matched-control",
@@ -185,10 +79,10 @@
       "model_version": "alpha.8-matched-control",
       "home": "DET",
       "away": "BOS",
-      "home_probability": 0.5399675190126644,
-      "projected_margin": 1.5398609090972872,
-      "projected_total": 215.34429241023804,
-      "data_as_of_utc": "2026-12-04T13:27:35.839411+00:00",
+      "home_probability": 0.5431580381451909,
+      "projected_margin": 1.631915646594194,
+      "projected_total": 213.59378741670957,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
       "notes": "Matched alpha.6 control; same inputs and cutoff as alpha.8"
     },
     {
@@ -198,10 +92,434 @@
       "model_version": "alpha.8-adaptive-shadow",
       "home": "DET",
       "away": "BOS",
-      "home_probability": 0.5339237227648855,
-      "projected_margin": 0.92599292519364,
-      "projected_total": 213.6127276056605,
-      "data_as_of_utc": "2026-12-04T13:27:35.839411+00:00",
+      "home_probability": 0.5398969022210067,
+      "projected_margin": 1.1039856352166848,
+      "projected_total": 210.96337891595303,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Experimental alpha.8; recent form, efficiency, pace and recency-weighted fitting; no confirmed injuries"
+    },
+    {
+      "forecast_id": "espn:401909453:alpha.6-calibrated-live",
+      "tipoff_at_utc": "2026-12-06T03:00:00+00:00",
+      "game_id": "espn:401909453",
+      "model_version": "alpha.6-calibrated-live",
+      "home": "POR",
+      "away": "MEM",
+      "home_probability": 0.6548543858110709,
+      "projected_margin": 4.979916033414806,
+      "projected_total": 222.6856968998643,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Team-only baseline; official injury/lineup data unverified; all same-day scores excluded; may omit recent results",
+      "simulation_home_win": 0.6635,
+      "home_mean": 114.1086,
+      "away_mean": 108.9986,
+      "margin_p10_p90": [
+        -13.0,
+        22.0
+      ],
+      "total_p10_p90": [
+        199.0,
+        247.0
+      ],
+      "latest_box_score_date": "2026-12-04",
+      "recorded_at_utc": "2026-12-05T15:35:56.571734+00:00",
+      "already_recorded": false
+    },
+    {
+      "forecast_id": "espn:401909453:alpha.8-matched-control",
+      "tipoff_at_utc": "2026-12-06T03:00:00+00:00",
+      "game_id": "espn:401909453",
+      "model_version": "alpha.8-matched-control",
+      "home": "POR",
+      "away": "MEM",
+      "home_probability": 0.6548543858110709,
+      "projected_margin": 4.979916033414806,
+      "projected_total": 222.6856968998643,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Matched alpha.6 control; same inputs and cutoff as alpha.8"
+    },
+    {
+      "forecast_id": "espn:401909453:alpha.8-adaptive-shadow",
+      "tipoff_at_utc": "2026-12-06T03:00:00+00:00",
+      "game_id": "espn:401909453",
+      "model_version": "alpha.8-adaptive-shadow",
+      "home": "POR",
+      "away": "MEM",
+      "home_probability": 0.6512216196755398,
+      "projected_margin": 4.545349120776329,
+      "projected_total": 220.91844108234443,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Experimental alpha.8; recent form, efficiency, pace and recency-weighted fitting; no confirmed injuries"
+    },
+    {
+      "forecast_id": "espn:401937098:alpha.6-calibrated-live",
+      "tipoff_at_utc": "2026-12-06T23:00:00+00:00",
+      "game_id": "espn:401937098",
+      "model_version": "alpha.6-calibrated-live",
+      "home": "CLE",
+      "away": "ORL",
+      "home_probability": 0.5088381796953466,
+      "projected_margin": 0.6454860497286783,
+      "projected_total": 225.3722840993343,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Team-only baseline; official injury/lineup data unverified; all same-day scores excluded; may omit recent results",
+      "simulation_home_win": 0.5179,
+      "home_mean": 112.7128,
+      "away_mean": 112.4723,
+      "margin_p10_p90": [
+        -17.0,
+        18.0
+      ],
+      "total_p10_p90": [
+        202.0,
+        248.0
+      ],
+      "latest_box_score_date": "2026-12-04",
+      "recorded_at_utc": "2026-12-05T15:36:15.262449+00:00",
+      "already_recorded": false
+    },
+    {
+      "forecast_id": "espn:401937098:alpha.8-matched-control",
+      "tipoff_at_utc": "2026-12-06T23:00:00+00:00",
+      "game_id": "espn:401937098",
+      "model_version": "alpha.8-matched-control",
+      "home": "CLE",
+      "away": "ORL",
+      "home_probability": 0.5088381796953466,
+      "projected_margin": 0.6454860497286783,
+      "projected_total": 225.3722840993343,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Matched alpha.6 control; same inputs and cutoff as alpha.8"
+    },
+    {
+      "forecast_id": "espn:401937098:alpha.8-adaptive-shadow",
+      "tipoff_at_utc": "2026-12-06T23:00:00+00:00",
+      "game_id": "espn:401937098",
+      "model_version": "alpha.8-adaptive-shadow",
+      "home": "CLE",
+      "away": "ORL",
+      "home_probability": 0.5042590845612028,
+      "projected_margin": 0.045310657085505524,
+      "projected_total": 223.23660455507067,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Experimental alpha.8; recent form, efficiency, pace and recency-weighted fitting; no confirmed injuries"
+    },
+    {
+      "forecast_id": "espn:401937102:alpha.6-calibrated-live",
+      "tipoff_at_utc": "2026-12-07T02:00:00+00:00",
+      "game_id": "espn:401937102",
+      "model_version": "alpha.6-calibrated-live",
+      "home": "DEN",
+      "away": "SAC",
+      "home_probability": 0.8378172632998838,
+      "projected_margin": 12.154871100807423,
+      "projected_total": 228.32598178393442,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Team-only baseline; official injury/lineup data unverified; all same-day scores excluded; may omit recent results",
+      "simulation_home_win": 0.8445,
+      "home_mean": 120.6416,
+      "away_mean": 107.9071,
+      "margin_p10_p90": [
+        -5.0,
+        29.0
+      ],
+      "total_p10_p90": [
+        205.0,
+        252.0
+      ],
+      "latest_box_score_date": "2026-12-04",
+      "recorded_at_utc": "2026-12-05T15:36:15.265982+00:00",
+      "already_recorded": false
+    },
+    {
+      "forecast_id": "espn:401937102:alpha.8-matched-control",
+      "tipoff_at_utc": "2026-12-07T02:00:00+00:00",
+      "game_id": "espn:401937102",
+      "model_version": "alpha.8-matched-control",
+      "home": "DEN",
+      "away": "SAC",
+      "home_probability": 0.8378172632998838,
+      "projected_margin": 12.154871100807423,
+      "projected_total": 228.32598178393442,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Matched alpha.6 control; same inputs and cutoff as alpha.8"
+    },
+    {
+      "forecast_id": "espn:401937102:alpha.8-adaptive-shadow",
+      "tipoff_at_utc": "2026-12-07T02:00:00+00:00",
+      "game_id": "espn:401937102",
+      "model_version": "alpha.8-adaptive-shadow",
+      "home": "DEN",
+      "away": "SAC",
+      "home_probability": 0.834445343488107,
+      "projected_margin": 11.90285182647322,
+      "projected_total": 227.37118651839756,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Experimental alpha.8; recent form, efficiency, pace and recency-weighted fitting; no confirmed injuries"
+    },
+    {
+      "forecast_id": "espn:401937096:alpha.6-calibrated-live",
+      "tipoff_at_utc": "2026-12-06T20:30:00+00:00",
+      "game_id": "espn:401937096",
+      "model_version": "alpha.6-calibrated-live",
+      "home": "HOU",
+      "away": "PHX",
+      "home_probability": 0.7772827499918223,
+      "projected_margin": 9.345610536043672,
+      "projected_total": 225.69026085953715,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Team-only baseline; official injury/lineup data unverified; all same-day scores excluded; may omit recent results",
+      "simulation_home_win": 0.7847,
+      "home_mean": 117.7944,
+      "away_mean": 107.962,
+      "margin_p10_p90": [
+        -8.0,
+        27.0
+      ],
+      "total_p10_p90": [
+        202.0,
+        250.0
+      ],
+      "latest_box_score_date": "2026-12-04",
+      "recorded_at_utc": "2026-12-05T15:36:15.269194+00:00",
+      "already_recorded": false
+    },
+    {
+      "forecast_id": "espn:401937096:alpha.8-matched-control",
+      "tipoff_at_utc": "2026-12-06T20:30:00+00:00",
+      "game_id": "espn:401937096",
+      "model_version": "alpha.8-matched-control",
+      "home": "HOU",
+      "away": "PHX",
+      "home_probability": 0.7772827499918223,
+      "projected_margin": 9.345610536043672,
+      "projected_total": 225.69026085953715,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Matched alpha.6 control; same inputs and cutoff as alpha.8"
+    },
+    {
+      "forecast_id": "espn:401937096:alpha.8-adaptive-shadow",
+      "tipoff_at_utc": "2026-12-06T20:30:00+00:00",
+      "game_id": "espn:401937096",
+      "model_version": "alpha.8-adaptive-shadow",
+      "home": "HOU",
+      "away": "PHX",
+      "home_probability": 0.779947922251797,
+      "projected_margin": 9.29412953188583,
+      "projected_total": 223.62124407111855,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Experimental alpha.8; recent form, efficiency, pace and recency-weighted fitting; no confirmed injuries"
+    },
+    {
+      "forecast_id": "espn:401937100:alpha.6-calibrated-live",
+      "tipoff_at_utc": "2026-12-07T00:00:00+00:00",
+      "game_id": "espn:401937100",
+      "model_version": "alpha.6-calibrated-live",
+      "home": "MIN",
+      "away": "LAC",
+      "home_probability": 0.81907023949591,
+      "projected_margin": 11.209208076547334,
+      "projected_total": 223.54086731473274,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Team-only baseline; official injury/lineup data unverified; all same-day scores excluded; may omit recent results",
+      "simulation_home_win": 0.8259,
+      "home_mean": 117.7555,
+      "away_mean": 105.8294,
+      "margin_p10_p90": [
+        -5.0,
+        28.0
+      ],
+      "total_p10_p90": [
+        200.0,
+        247.0
+      ],
+      "latest_box_score_date": "2026-12-04",
+      "recorded_at_utc": "2026-12-05T15:36:15.272194+00:00",
+      "already_recorded": false
+    },
+    {
+      "forecast_id": "espn:401937100:alpha.8-matched-control",
+      "tipoff_at_utc": "2026-12-07T00:00:00+00:00",
+      "game_id": "espn:401937100",
+      "model_version": "alpha.8-matched-control",
+      "home": "MIN",
+      "away": "LAC",
+      "home_probability": 0.81907023949591,
+      "projected_margin": 11.209208076547334,
+      "projected_total": 223.54086731473274,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Matched alpha.6 control; same inputs and cutoff as alpha.8"
+    },
+    {
+      "forecast_id": "espn:401937100:alpha.8-adaptive-shadow",
+      "tipoff_at_utc": "2026-12-07T00:00:00+00:00",
+      "game_id": "espn:401937100",
+      "model_version": "alpha.8-adaptive-shadow",
+      "home": "MIN",
+      "away": "LAC",
+      "home_probability": 0.8281364334304582,
+      "projected_margin": 11.569530264676107,
+      "projected_total": 223.0594527901303,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Experimental alpha.8; recent form, efficiency, pace and recency-weighted fitting; no confirmed injuries"
+    },
+    {
+      "forecast_id": "espn:401937099:alpha.6-calibrated-live",
+      "tipoff_at_utc": "2026-12-06T23:00:00+00:00",
+      "game_id": "espn:401937099",
+      "model_version": "alpha.6-calibrated-live",
+      "home": "NYK",
+      "away": "WAS",
+      "home_probability": 0.8050957118147957,
+      "projected_margin": 10.552991491494359,
+      "projected_total": 221.924105908549,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Team-only baseline; official injury/lineup data unverified; all same-day scores excluded; may omit recent results",
+      "simulation_home_win": 0.8122,
+      "home_mean": 116.7373,
+      "away_mean": 105.5389,
+      "margin_p10_p90": [
+        -6.0,
+        28.0
+      ],
+      "total_p10_p90": [
+        198.0,
+        246.0
+      ],
+      "latest_box_score_date": "2026-12-04",
+      "recorded_at_utc": "2026-12-05T15:36:15.275223+00:00",
+      "already_recorded": false
+    },
+    {
+      "forecast_id": "espn:401937099:alpha.8-matched-control",
+      "tipoff_at_utc": "2026-12-06T23:00:00+00:00",
+      "game_id": "espn:401937099",
+      "model_version": "alpha.8-matched-control",
+      "home": "NYK",
+      "away": "WAS",
+      "home_probability": 0.8050957118147957,
+      "projected_margin": 10.552991491494359,
+      "projected_total": 221.924105908549,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Matched alpha.6 control; same inputs and cutoff as alpha.8"
+    },
+    {
+      "forecast_id": "espn:401937099:alpha.8-adaptive-shadow",
+      "tipoff_at_utc": "2026-12-06T23:00:00+00:00",
+      "game_id": "espn:401937099",
+      "model_version": "alpha.8-adaptive-shadow",
+      "home": "NYK",
+      "away": "WAS",
+      "home_probability": 0.817172158825457,
+      "projected_margin": 11.012581747611152,
+      "projected_total": 220.65292407526334,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Experimental alpha.8; recent form, efficiency, pace and recency-weighted fitting; no confirmed injuries"
+    },
+    {
+      "forecast_id": "espn:401937101:alpha.6-calibrated-live",
+      "tipoff_at_utc": "2026-12-07T00:00:00+00:00",
+      "game_id": "espn:401937101",
+      "model_version": "alpha.6-calibrated-live",
+      "home": "OKC",
+      "away": "LAL",
+      "home_probability": 0.42662345458592466,
+      "projected_margin": -1.7255401338356486,
+      "projected_total": 225.51454935344594,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Team-only baseline; official injury/lineup data unverified; all same-day scores excluded; may omit recent results",
+      "simulation_home_win": 0.4176,
+      "home_mean": 111.5965,
+      "away_mean": 114.2023,
+      "margin_p10_p90": [
+        -20.0,
+        15.0
+      ],
+      "total_p10_p90": [
+        202.0,
+        249.0
+      ],
+      "latest_box_score_date": "2026-12-04",
+      "recorded_at_utc": "2026-12-05T15:36:15.278174+00:00",
+      "already_recorded": false
+    },
+    {
+      "forecast_id": "espn:401937101:alpha.8-matched-control",
+      "tipoff_at_utc": "2026-12-07T00:00:00+00:00",
+      "game_id": "espn:401937101",
+      "model_version": "alpha.8-matched-control",
+      "home": "OKC",
+      "away": "LAL",
+      "home_probability": 0.42662345458592466,
+      "projected_margin": -1.7255401338356486,
+      "projected_total": 225.51454935344594,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Matched alpha.6 control; same inputs and cutoff as alpha.8"
+    },
+    {
+      "forecast_id": "espn:401937101:alpha.8-adaptive-shadow",
+      "tipoff_at_utc": "2026-12-07T00:00:00+00:00",
+      "game_id": "espn:401937101",
+      "model_version": "alpha.8-adaptive-shadow",
+      "home": "OKC",
+      "away": "LAL",
+      "home_probability": 0.45482411667726075,
+      "projected_margin": -1.423403499624432,
+      "projected_total": 224.4330045152856,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Experimental alpha.8; recent form, efficiency, pace and recency-weighted fitting; no confirmed injuries"
+    },
+    {
+      "forecast_id": "espn:401937097:alpha.6-calibrated-live",
+      "tipoff_at_utc": "2026-12-06T22:00:00+00:00",
+      "game_id": "espn:401937097",
+      "model_version": "alpha.6-calibrated-live",
+      "home": "UTA",
+      "away": "MIL",
+      "home_probability": 0.5175405042959488,
+      "projected_margin": 0.8950147583128646,
+      "projected_total": 226.1314111763515,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Team-only baseline; official injury/lineup data unverified; all same-day scores excluded; may omit recent results",
+      "simulation_home_win": 0.5266,
+      "home_mean": 113.3621,
+      "away_mean": 112.7944,
+      "margin_p10_p90": [
+        -17.0,
+        18.0
+      ],
+      "total_p10_p90": [
+        202.0,
+        249.0
+      ],
+      "latest_box_score_date": "2026-12-04",
+      "recorded_at_utc": "2026-12-05T15:36:15.281239+00:00",
+      "already_recorded": false
+    },
+    {
+      "forecast_id": "espn:401937097:alpha.8-matched-control",
+      "tipoff_at_utc": "2026-12-06T22:00:00+00:00",
+      "game_id": "espn:401937097",
+      "model_version": "alpha.8-matched-control",
+      "home": "UTA",
+      "away": "MIL",
+      "home_probability": 0.5175405042959488,
+      "projected_margin": 0.8950147583128646,
+      "projected_total": 226.1314111763515,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
+      "notes": "Matched alpha.6 control; same inputs and cutoff as alpha.8"
+    },
+    {
+      "forecast_id": "espn:401937097:alpha.8-adaptive-shadow",
+      "tipoff_at_utc": "2026-12-06T22:00:00+00:00",
+      "game_id": "espn:401937097",
+      "model_version": "alpha.8-adaptive-shadow",
+      "home": "UTA",
+      "away": "MIL",
+      "home_probability": 0.5223851037698908,
+      "projected_margin": 0.5829323542754501,
+      "projected_total": 225.91110919874663,
+      "data_as_of_utc": "2026-12-05T15:35:07.428802+00:00",
       "notes": "Experimental alpha.8; recent form, efficiency, pace and recency-weighted fitting; no confirmed injuries"
     }
   ],

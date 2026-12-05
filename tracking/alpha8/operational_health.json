@@ -1,49 +1,49 @@
 {
-  "started_at": "2026-12-04T13:27:32.785371+00:00",
-  "finished_at": "2026-12-04T13:29:03.654370+00:00",
-  "code_revision": "9ec0b97ab8b4d4afd5848f8783854398ce876e14",
+  "started_at": "2026-12-05T00:56:19.624277+00:00",
+  "finished_at": "2026-12-05T00:56:45.208059+00:00",
+  "code_revision": "a689dc51116b95427e6e773cb15da6569d12ce53",
   "stages": [
     {
       "stage": "odds",
-      "started_at": "2026-12-04T13:27:32.785383+00:00",
+      "started_at": "2026-12-05T00:56:19.624287+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-04T13:27:34.857525+00:00"
+      "finished_at": "2026-12-05T00:56:21.445339+00:00"
     },
     {
       "stage": "teams",
-      "started_at": "2026-12-04T13:27:34.857547+00:00",
-      "status": "ok",
-      "returncode": 0,
-      "finished_at": "2026-12-04T13:28:24.126115+00:00"
+      "started_at": "2026-12-05T00:56:21.445360+00:00",
+      "status": "failed",
+      "returncode": 1,
+      "finished_at": "2026-12-05T00:56:41.452547+00:00"
     },
     {
       "stage": "settlement",
-      "started_at": "2026-12-04T13:28:24.126136+00:00",
+      "started_at": "2026-12-05T00:56:41.452569+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-04T13:28:25.844104+00:00"
+      "finished_at": "2026-12-05T00:56:42.620269+00:00"
     },
     {
       "stage": "players",
-      "started_at": "2026-12-04T13:28:25.844126+00:00",
-      "status": "ok",
-      "returncode": 0,
-      "finished_at": "2026-12-04T13:29:02.287897+00:00"
+      "started_at": "2026-12-05T00:56:42.620292+00:00",
+      "status": "failed",
+      "returncode": 1,
+      "finished_at": "2026-12-05T00:56:43.987632+00:00"
     },
     {
       "stage": "markets",
-      "started_at": "2026-12-04T13:29:02.287921+00:00",
+      "started_at": "2026-12-05T00:56:43.987653+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-04T13:29:03.654346+00:00"
+      "finished_at": "2026-12-05T00:56:45.208036+00:00"
     }
   ],
   "odds": {
     "status": "captured",
-    "captured_rows": 1294,
-    "unmatched_events": 1,
-    "remaining_quota": "413",
+    "captured_rows": 1060,
+    "unmatched_events": 3,
+    "remaining_quota": "395",
     "errors": [],
     "source": "https://api.the-odds-api.com/v4/sports/basketball_nba"
   },
@@ -235,7 +235,7 @@
     "team": {},
     "player": {},
     "warning": "Matched pre-forecast quotes only; player probabilities conditional on observed appearance. No staking or profitability evaluation.",
-    "eligible_quote_rows": 7102
+    "eligible_quote_rows": 8162
   },
-  "status": "completed"
+  "status": "partial_failure"
 }

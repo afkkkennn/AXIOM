@@ -885,7 +885,7 @@
       "model_accuracy": 0.6666666666666666,
       "market_accuracy": 0.6666666666666666,
       "model_brier": 0.18960851502298603,
-      "model_log_loss": 0.5621895798969615,
+      "model_log_loss": 0.5621895798969614,
       "market_brier": 0.24676470316025786,
       "market_log_loss": 0.6867222066256424
     },
@@ -949,7 +949,7 @@
       "model_accuracy": 0.5454545454545454,
       "market_accuracy": 0.6363636363636364,
       "model_brier": 0.21010601986659408,
-      "model_log_loss": 0.6059772867487218,
+      "model_log_loss": 0.6059772867487216,
       "market_brier": 0.2432701694844498,
       "market_log_loss": 0.6794423627343155
     },
@@ -1029,7 +1029,7 @@
       "model_accuracy": 0.6,
       "market_accuracy": 0.5,
       "model_brier": 0.20200036234414878,
-      "model_log_loss": 0.589010175216425,
+      "model_log_loss": 0.5890101752164248,
       "market_brier": 0.23231420198285888,
       "market_log_loss": 0.6569335746724272
     },
@@ -1109,7 +1109,7 @@
       "model_accuracy": 0.5,
       "market_accuracy": 0.5,
       "model_brier": 0.20940732471416415,
-      "model_log_loss": 0.6025015127941877,
+      "model_log_loss": 0.6025015127941876,
       "market_brier": 0.24036214013955173,
       "market_log_loss": 0.6730790703382692
     },
@@ -1179,5 +1179,5 @@
     }
   },
   "warning": "Matched pre-forecast quotes only; player probabilities conditional on observed appearance. No staking or profitability evaluation.",
-  "eligible_quote_rows": 9341
+  "eligible_quote_rows": 10667
 }

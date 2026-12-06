@@ -51,7 +51,7 @@
       "margin_mae": 8.999575996900061,
       "total_mae": 14.97319831338311
     },
-    "delta_log_loss_challenger_minus_control": 0.011936436759583002,
+    "delta_log_loss_challenger_minus_control": 0.011936436759583011,
     "status": "research only; no automatic promotion"
   }
 }

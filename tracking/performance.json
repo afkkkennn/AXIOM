@@ -1,15 +1,15 @@
 {
-  "settled_forecasts": 101,
-  "unsettled_forecasts": 9,
+  "settled_forecasts": 103,
+  "unsettled_forecasts": 7,
   "by_model": {
     "alpha.6-calibrated-live": {
-      "forecast_count": 101,
-      "unique_games": 101,
-      "accuracy": 0.6039603960396039,
-      "brier": 0.2352328854167706,
-      "log_loss": 0.6653847882526851,
-      "margin_mae": 9.439116758932826,
-      "total_mae": 16.686012933265236
+      "forecast_count": 103,
+      "unique_games": 103,
+      "accuracy": 0.5922330097087378,
+      "brier": 0.23745866416212033,
+      "log_loss": 0.6698916663433163,
+      "margin_mae": 9.586109580707774,
+      "total_mae": 16.746424856402736
     }
   },
   "paired_injury_comparison": {

@@ -1,0 +1,57 @@
+{
+  "settled_forecasts": 78,
+  "unsettled_forecasts": 21,
+  "by_model": {
+    "alpha.6-calibrated-live": {
+      "forecast_count": 26,
+      "unique_games": 26,
+      "accuracy": 0.5384615384615384,
+      "brier": 0.26035250518298,
+      "log_loss": 0.7214643053775789,
+      "margin_mae": 9.438112011870498,
+      "total_mae": 15.373500893381824
+    },
+    "alpha.8-adaptive-shadow": {
+      "forecast_count": 26,
+      "unique_games": 26,
+      "accuracy": 0.5,
+      "brier": 0.26412665923304945,
+      "log_loss": 0.7315778425035917,
+      "margin_mae": 9.594660229675826,
+      "total_mae": 15.256248961456869
+    },
+    "alpha.8-matched-control": {
+      "forecast_count": 26,
+      "unique_games": 26,
+      "accuracy": 0.5384615384615384,
+      "brier": 0.26035250518298,
+      "log_loss": 0.7214643053775789,
+      "margin_mae": 9.438112011870498,
+      "total_mae": 15.373500893381824
+    }
+  },
+  "paired_injury_comparison": {
+    "matched_games": 0,
+    "status": "awaiting paired actual results"
+  },
+  "paired_adaptive_comparison": {
+    "matched_games": 26,
+    "matched_dates": 5,
+    "control": {
+      "accuracy": 0.5384615384615384,
+      "brier": 0.26035250518298,
+      "log_loss": 0.7214643053775789,
+      "margin_mae": 9.438112011870498,
+      "total_mae": 15.373500893381824
+    },
+    "challenger": {
+      "accuracy": 0.5,
+      "brier": 0.26412665923304945,
+      "log_loss": 0.7315778425035917,
+      "margin_mae": 9.594660229675826,
+      "total_mae": 15.256248961456869
+    },
+    "delta_log_loss_challenger_minus_control": 0.01011353712601292,
+    "status": "research only; no automatic promotion"
+  }
+}

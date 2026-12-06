@@ -1,27 +1,7 @@
 {
-  "props_generated": 7448,
+  "props_generated": 5656,
   "rotations_generated": 0,
   "skips": [
-    {
-      "game_id": "espn:401909452",
-      "team": "DET",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401909452",
-      "team": "BOS",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401909453",
-      "team": "POR",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401909453",
-      "team": "MEM",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
     {
       "game_id": "espn:401937096",
       "team": "HOU",
@@ -94,7 +74,7 @@
     }
   ],
   "source": {
-    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/a42fb03c62938115f6a31038ee787e04644b09a2/nba/player_box/parquet/player_box_2027.parquet",
+    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/e0a298fb40617be1a6598740c3a70212fbfeb4cb/nba/player_box/parquet/player_box_2027.parquet",
     "git_blob": "9c9f2c3a7e9e584994d9dd40906edd2c9456c9ef",
     "sha256": "6f8af8465282ff0ba9d277d4ec28b1fd0a1510c68871457cb96b38f178f89bb4"
   },
@@ -115,10 +95,10 @@
       "git_blob": "121dcfd61ab4221c357e142d18b73a1cec14723c"
     },
     {
-      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-data/dbea810da43385f9d9c877221a763b5d39b6c26d/nba_stats/injury_report/parquet/injury_report_2027.parquet",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-data/9ed9fdedece5a419b23bdab22c7a2a3b871949b6/nba_stats/injury_report/parquet/injury_report_2027.parquet",
       "git_blob": "e5516e77527d368c8918c98414554e41dcfb5f43",
       "sha256": "23c2798005a18bcb59675757911fd9d56c38dadfe0711731398efaa339b2b0be",
-      "retrieved_at_utc": "2026-12-06T00:02:16.601054+00:00"
+      "retrieved_at_utc": "2026-12-06T07:29:27.496531+00:00"
     }
   ],
   "warning": "Conditional props; rotation proxy not added to champion"

@@ -1,8 +1,8 @@
 {
-  "registered": 3149,
+  "registered": 3178,
   "observed_appearances": 2027,
   "not_observed": 856,
-  "pending": 266,
+  "pending": 295,
   "by_stat": {
     "Pts": {
       "mae": 4.602695064507621,
@@ -27,7 +27,7 @@
   },
   "note": "Not observed does not establish DNP; team final and published player data required",
   "player_data_source": {
-    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/383879e89b63f6873105e526c5f745e24cda4e70/nba/player_box/parquet/player_box_2027.parquet",
+    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/e0a298fb40617be1a6598740c3a70212fbfeb4cb/nba/player_box/parquet/player_box_2027.parquet",
     "git_blob": "9c9f2c3a7e9e584994d9dd40906edd2c9456c9ef",
     "sha256": "6f8af8465282ff0ba9d277d4ec28b1fd0a1510c68871457cb96b38f178f89bb4"
   }

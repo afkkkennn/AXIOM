@@ -1,77 +1,7 @@
 {
-  "props_generated": 8092,
+  "props_generated": 3248,
   "rotations_generated": 0,
   "skips": [
-    {
-      "game_id": "espn:401937096",
-      "team": "HOU",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401937096",
-      "team": "PHX",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401937097",
-      "team": "UTA",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401937097",
-      "team": "MIL",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401937098",
-      "team": "CLE",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401937098",
-      "team": "ORL",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401937099",
-      "team": "NYK",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401937099",
-      "team": "WAS",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401937100",
-      "team": "MIN",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401937100",
-      "team": "LAC",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401937101",
-      "team": "OKC",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401937101",
-      "team": "LAL",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401937102",
-      "team": "DEN",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
-    {
-      "game_id": "espn:401937102",
-      "team": "SAC",
-      "reason": "No fresh submitted report; no injury adjustment"
-    },
     {
       "game_id": "espn:401937103",
       "team": "IND",
@@ -138,7 +68,7 @@
       "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-data/e5cf49153c0ca5e8b171460034b9bc6ad6b1a413/nba_stats/injury_report/parquet/injury_report_2027.parquet",
       "git_blob": "02eb14acdf555b2b5e16ed6a0d93b6786d86426e",
       "sha256": "71c8f743352962a1bf00b3a9d41494616732079ec5b977f876eb02789cd62a72",
-      "retrieved_at_utc": "2026-12-06T20:30:46.409283+00:00"
+      "retrieved_at_utc": "2026-12-07T08:04:37.328674+00:00"
     }
   ],
   "warning": "Conditional props; rotation proxy not added to champion"

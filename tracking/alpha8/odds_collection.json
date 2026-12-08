@@ -1,8 +1,8 @@
 {
   "status": "captured",
-  "captured_rows": 826,
-  "unmatched_events": 2,
-  "remaining_quota": "290",
+  "captured_rows": 537,
+  "unmatched_events": 4,
+  "remaining_quota": "277",
   "errors": [],
   "source": "https://api.the-odds-api.com/v4/sports/basketball_nba"
 }

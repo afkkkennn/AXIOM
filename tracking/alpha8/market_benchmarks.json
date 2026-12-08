@@ -1026,7 +1026,7 @@
       "market_accuracy": 0.6363636363636364,
       "model_brier": 0.21767031555288235,
       "model_log_loss": 0.6254958807502445,
-      "market_brier": 0.2192043986343436,
+      "market_brier": 0.21920439863434363,
       "market_log_loss": 0.628839475309661
     },
     "alpha.8-matched-control:bovada:spreads": {
@@ -1040,7 +1040,7 @@
       "same_directional_sample_n": 6,
       "model_accuracy": 0.5,
       "market_accuracy": 0.16666666666666666,
-      "model_mae": 9.943042551631725,
+      "model_mae": 9.943042551631727,
       "market_line_mae": 9.863636363636363,
       "note": "Directional and point-error comparison only; no calibrated spread/total probability."
     },
@@ -1118,7 +1118,7 @@
       "market_accuracy": 0.6363636363636364,
       "model_brier": 0.21767031555288235,
       "model_log_loss": 0.6254958807502445,
-      "market_brier": 0.21463705786406184,
+      "market_brier": 0.2146370578640619,
       "market_log_loss": 0.6216433327215345
     },
     "alpha.8-matched-control:fanduel:spreads": {
@@ -1336,7 +1336,7 @@
       "same_directional_sample_n": 28,
       "model_accuracy": 0.6071428571428571,
       "market_accuracy": 0.7142857142857143,
-      "model_brier": 0.22564233826783645,
+      "model_brier": 0.22564233826783647,
       "model_log_loss": 0.639123586787347,
       "market_brier": 0.23222310541787802,
       "market_log_loss": 0.6575369673306717
@@ -1496,8 +1496,8 @@
       "same_directional_sample_n": 14,
       "model_accuracy": 0.5,
       "market_accuracy": 0.6428571428571429,
-      "model_brier": 0.2938462225923802,
-      "model_log_loss": 0.7961041209907928,
+      "model_brier": 0.2938462225923801,
+      "model_log_loss": 0.7961041209907925,
       "market_brier": 0.2732401593874688,
       "market_log_loss": 0.7443179355371434
     },
@@ -1547,7 +1547,7 @@
       "model_brier": 0.2078355300678843,
       "model_log_loss": 0.599879539661811,
       "market_brier": 0.22901571638496898,
-      "market_log_loss": 0.6494296176339578
+      "market_log_loss": 0.6494296176339577
     },
     "alpha.8-conditional-calibration:bovada:REB": {
       "matched": 19,
@@ -1562,7 +1562,7 @@
       "market_accuracy": 0.5263157894736842,
       "model_brier": 0.27324549182029206,
       "model_log_loss": 0.7547175089047125,
-      "market_brier": 0.23211472935735922,
+      "market_brier": 0.23211472935735927,
       "market_log_loss": 0.6557775162995959
     },
     "alpha.8-conditional-calibration:draftkings:3PM": {
@@ -1630,86 +1630,86 @@
       "market_log_loss": 0.7692117327076616
     },
     "alpha.8-conditional-calibration:fanduel:3PM": {
-      "matched": 22,
-      "unique_games": 3,
+      "matched": 28,
+      "unique_games": 4,
       "pushes": 0,
-      "model_directional_n": 22,
-      "market_directional_n": 22,
+      "model_directional_n": 28,
+      "market_directional_n": 28,
       "model_ties": 0,
       "market_ties": 0,
-      "same_directional_sample_n": 22,
-      "model_accuracy": 0.5909090909090909,
-      "market_accuracy": 0.5909090909090909,
-      "model_brier": 0.23072294655317221,
-      "model_log_loss": 0.6492130944595917,
-      "market_brier": 0.23677449307915086,
-      "market_log_loss": 0.6669063007843062
+      "same_directional_sample_n": 28,
+      "model_accuracy": 0.5357142857142857,
+      "market_accuracy": 0.5714285714285714,
+      "model_brier": 0.2540487532650472,
+      "model_log_loss": 0.6983972433344527,
+      "market_brier": 0.24756327685619664,
+      "market_log_loss": 0.6888174934631683
     },
     "alpha.8-conditional-calibration:fanduel:AST": {
-      "matched": 13,
-      "unique_games": 3,
-      "pushes": 0,
-      "model_directional_n": 13,
-      "market_directional_n": 12,
-      "model_ties": 0,
-      "market_ties": 1,
-      "same_directional_sample_n": 12,
-      "model_accuracy": 0.75,
-      "market_accuracy": 0.75,
-      "model_brier": 0.19923207043173094,
-      "model_log_loss": 0.5840031582770844,
-      "market_brier": 0.23036037355586103,
-      "market_log_loss": 0.6535912465161838
-    },
-    "alpha.8-conditional-calibration:fanduel:PRA": {
-      "matched": 7,
-      "unique_games": 3,
-      "pushes": 0,
-      "model_directional_n": 7,
-      "market_directional_n": 7,
-      "model_ties": 0,
-      "market_ties": 0,
-      "same_directional_sample_n": 7,
-      "model_accuracy": 0.5714285714285714,
-      "market_accuracy": 0.42857142857142855,
-      "model_brier": 0.22824846252567074,
-      "model_log_loss": 0.6475295460920588,
-      "market_brier": 0.2523697780973352,
-      "market_log_loss": 0.6978899946010498
-    },
-    "alpha.8-conditional-calibration:fanduel:Pts": {
-      "matched": 5,
-      "unique_games": 2,
-      "pushes": 0,
-      "model_directional_n": 5,
-      "market_directional_n": 3,
-      "model_ties": 0,
-      "market_ties": 2,
-      "same_directional_sample_n": 3,
-      "model_accuracy": 0.3333333333333333,
-      "market_accuracy": 0.3333333333333333,
-      "model_brier": 0.252993738969644,
-      "model_log_loss": 0.6985434086602397,
-      "market_brier": 0.25507535219612026,
-      "market_log_loss": 0.7033133584791896
-    },
-    "alpha.8-conditional-calibration:fanduel:REB": {
       "matched": 17,
-      "unique_games": 3,
+      "unique_games": 4,
       "pushes": 0,
       "model_directional_n": 17,
       "market_directional_n": 16,
       "model_ties": 0,
       "market_ties": 1,
       "same_directional_sample_n": 16,
-      "model_accuracy": 0.5625,
-      "market_accuracy": 0.375,
-      "model_brier": 0.25762661025871053,
-      "model_log_loss": 0.708955362884781,
-      "market_brier": 0.26656022146924074,
-      "market_log_loss": 0.7268254556661685
+      "model_accuracy": 0.625,
+      "market_accuracy": 0.6875,
+      "model_brier": 0.21119839118025324,
+      "model_log_loss": 0.6089424550891751,
+      "market_brier": 0.2362330558467312,
+      "market_log_loss": 0.6654427956218284
+    },
+    "alpha.8-conditional-calibration:fanduel:PRA": {
+      "matched": 10,
+      "unique_games": 4,
+      "pushes": 0,
+      "model_directional_n": 10,
+      "market_directional_n": 10,
+      "model_ties": 0,
+      "market_ties": 0,
+      "same_directional_sample_n": 10,
+      "model_accuracy": 0.5,
+      "market_accuracy": 0.5,
+      "model_brier": 0.24128702815378467,
+      "model_log_loss": 0.6744419585302316,
+      "market_brier": 0.24894296401956018,
+      "market_log_loss": 0.6910297712174321
+    },
+    "alpha.8-conditional-calibration:fanduel:Pts": {
+      "matched": 7,
+      "unique_games": 3,
+      "pushes": 0,
+      "model_directional_n": 7,
+      "market_directional_n": 5,
+      "model_ties": 0,
+      "market_ties": 2,
+      "same_directional_sample_n": 5,
+      "model_accuracy": 0.6,
+      "market_accuracy": 0.6,
+      "model_brier": 0.22904143002575575,
+      "model_log_loss": 0.6502521481766818,
+      "market_brier": 0.24948995622543496,
+      "market_log_loss": 0.6921352571592935
+    },
+    "alpha.8-conditional-calibration:fanduel:REB": {
+      "matched": 20,
+      "unique_games": 4,
+      "pushes": 0,
+      "model_directional_n": 20,
+      "market_directional_n": 19,
+      "model_ties": 0,
+      "market_ties": 1,
+      "same_directional_sample_n": 19,
+      "model_accuracy": 0.631578947368421,
+      "market_accuracy": 0.47368421052631576,
+      "model_brier": 0.24212129322944081,
+      "model_log_loss": 0.6773453585214593,
+      "market_brier": 0.25462494980698747,
+      "market_log_loss": 0.7027016813220006
     }
   },
   "warning": "Matched pre-forecast quotes only; player probabilities conditional on observed appearance. No staking or profitability evaluation.",
-  "eligible_quote_rows": 14543
+  "eligible_quote_rows": 15080
 }

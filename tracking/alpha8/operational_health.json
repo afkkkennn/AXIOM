@@ -1,55 +1,55 @@
 {
-  "started_at": "2026-12-07T08:02:58.085199+00:00",
-  "finished_at": "2026-12-07T08:04:41.228207+00:00",
-  "code_revision": "8f3bee0fa0760e68707b0cc45ac2bcc2f5fdab19",
+  "started_at": "2026-12-08T01:58:05.585945+00:00",
+  "finished_at": "2026-12-08T01:59:55.432598+00:00",
+  "code_revision": "426bfcb4f5221a2d42b87736ba564adc4ccd4c48",
   "stages": [
     {
       "stage": "odds",
-      "started_at": "2026-12-07T08:02:58.085208+00:00",
+      "started_at": "2026-12-08T01:58:05.585956+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-07T08:03:00.304161+00:00"
+      "finished_at": "2026-12-08T01:58:08.006078+00:00"
     },
     {
       "stage": "teams",
-      "started_at": "2026-12-07T08:03:00.304183+00:00",
+      "started_at": "2026-12-08T01:58:08.006100+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-07T08:03:49.727874+00:00"
+      "finished_at": "2026-12-08T01:58:58.846391+00:00"
     },
     {
       "stage": "settlement",
-      "started_at": "2026-12-07T08:03:49.727895+00:00",
+      "started_at": "2026-12-08T01:58:58.846413+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-07T08:03:51.745886+00:00"
+      "finished_at": "2026-12-08T01:59:00.915559+00:00"
     },
     {
       "stage": "players",
-      "started_at": "2026-12-07T08:03:51.745908+00:00",
+      "started_at": "2026-12-08T01:59:00.915581+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-07T08:04:38.909028+00:00"
+      "finished_at": "2026-12-08T01:59:52.912285+00:00"
     },
     {
       "stage": "markets",
-      "started_at": "2026-12-07T08:04:38.909050+00:00",
+      "started_at": "2026-12-08T01:59:52.912307+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-07T08:04:41.228188+00:00"
+      "finished_at": "2026-12-08T01:59:55.432577+00:00"
     }
   ],
   "odds": {
     "status": "captured",
-    "captured_rows": 826,
-    "unmatched_events": 2,
-    "remaining_quota": "290",
+    "captured_rows": 537,
+    "unmatched_events": 4,
+    "remaining_quota": "277",
     "errors": [],
     "source": "https://api.the-odds-api.com/v4/sports/basketball_nba"
   },
   "team_performance": {
     "settled_forecasts": 99,
-    "unsettled_forecasts": 12,
+    "unsettled_forecasts": 18,
     "by_model": {
       "alpha.6-calibrated-live": {
         "forecast_count": 33,
@@ -105,54 +105,34 @@
     }
   },
   "player_run": {
-    "props_generated": 3248,
+    "props_generated": 1596,
     "rotations_generated": 0,
     "skips": [
       {
-        "game_id": "espn:401937103",
-        "team": "IND",
+        "game_id": "espn:401937079",
+        "team": "ATL",
         "reason": "No fresh submitted report; no injury adjustment"
       },
       {
-        "game_id": "espn:401937103",
-        "team": "MIA",
+        "game_id": "espn:401937079",
+        "team": "BOS",
         "reason": "No fresh submitted report; no injury adjustment"
       },
       {
-        "game_id": "espn:401937104",
-        "team": "TOR",
+        "game_id": "espn:401937080",
+        "team": "MEM",
         "reason": "No fresh submitted report; no injury adjustment"
       },
       {
-        "game_id": "espn:401937104",
-        "team": "CHA",
-        "reason": "No fresh submitted report; no injury adjustment"
-      },
-      {
-        "game_id": "espn:401937105",
-        "team": "CHI",
-        "reason": "No fresh submitted report; no injury adjustment"
-      },
-      {
-        "game_id": "espn:401937105",
-        "team": "BKN",
-        "reason": "No fresh submitted report; no injury adjustment"
-      },
-      {
-        "game_id": "espn:401937106",
-        "team": "NOP",
-        "reason": "No fresh submitted report; no injury adjustment"
-      },
-      {
-        "game_id": "espn:401937106",
-        "team": "GSW",
+        "game_id": "espn:401937080",
+        "team": "SAS",
         "reason": "No fresh submitted report; no injury adjustment"
       }
     ],
     "source": {
-      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/f331d68773f7b1db57a0bb9fba3fdce85bf7847c/nba/player_box/parquet/player_box_2027.parquet",
-      "git_blob": "5bae6731e8149254e83608086d31a8bd398826d5",
-      "sha256": "fa5b2f016c5c5358c70bec0ef9728aa33268c36adc4d89bffe8431bab3bf6601"
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/be67ce5eb66e7bca2fe9dc381a7dafcf546ae84d/nba/player_box/parquet/player_box_2027.parquet",
+      "git_blob": "1758a31e015d5526abbc1377d714bdc58899e11b",
+      "sha256": "8cca46b32d9a0aa7ffb141b63f2621e943dbd9ea80fc8a7122c2a809f23272fa"
     },
     "manifest": [
       {
@@ -171,70 +151,70 @@
         "git_blob": "121dcfd61ab4221c357e142d18b73a1cec14723c"
       },
       {
-        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-data/e5cf49153c0ca5e8b171460034b9bc6ad6b1a413/nba_stats/injury_report/parquet/injury_report_2027.parquet",
-        "git_blob": "02eb14acdf555b2b5e16ed6a0d93b6786d86426e",
-        "sha256": "71c8f743352962a1bf00b3a9d41494616732079ec5b977f876eb02789cd62a72",
-        "retrieved_at_utc": "2026-12-07T08:04:37.328674+00:00"
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-data/efa93c618c0af64f2a92d66d51e3d4f026e4ab9e/nba_stats/injury_report/parquet/injury_report_2027.parquet",
+        "git_blob": "6c7576db224650a67d406f1c20da06c55fd2c354",
+        "sha256": "3e68db6b6ae7bd63a039f22b3f3584b37c76c24f5d8db9c239f071097ea36765",
+        "retrieved_at_utc": "2026-12-08T01:59:51.524964+00:00"
       }
     ],
     "warning": "Conditional props; rotation proxy not added to champion"
   },
   "prop_performance": {
-    "n": 14840,
-    "unique_games": 26,
-    "brier": 0.10580832203553167,
-    "log_loss": 0.334458404981082,
-    "accuracy": 0.8489218328840971,
+    "n": 19040,
+    "unique_games": 33,
+    "brier": 0.10314828918241131,
+    "log_loss": 0.32664532936993645,
+    "accuracy": 0.8539390756302521,
     "calibration_bins": [
       {
-        "n": 6494,
-        "forecast": 0.02770816865217502,
-        "observed": 0.028025870033877427
+        "n": 8319,
+        "forecast": 0.027688606455423544,
+        "observed": 0.02500300516889049
       },
       {
-        "n": 1604,
-        "forecast": 0.1412950616531667,
-        "observed": 0.13778054862842892
+        "n": 2049,
+        "forecast": 0.1412331203808979,
+        "observed": 0.1268911664226452
       },
       {
-        "n": 1224,
-        "forecast": 0.23806179152259446,
-        "observed": 0.23447712418300654
+        "n": 1590,
+        "forecast": 0.23839418075854873,
+        "observed": 0.2320754716981132
       },
       {
-        "n": 938,
-        "forecast": 0.3526132538209928,
-        "observed": 0.3336886993603412
+        "n": 1184,
+        "forecast": 0.3529419077913977,
+        "observed": 0.32094594594594594
       },
       {
-        "n": 741,
-        "forecast": 0.44770310003077096,
-        "observed": 0.44399460188933876
+        "n": 934,
+        "forecast": 0.44828771587020055,
+        "observed": 0.42505353319057815
       },
       {
-        "n": 645,
-        "forecast": 0.5464294405460546,
-        "observed": 0.5364341085271318
+        "n": 842,
+        "forecast": 0.546247695172463,
+        "observed": 0.5415676959619953
       },
       {
-        "n": 701,
-        "forecast": 0.6481125630481682,
-        "observed": 0.6219686162624821
+        "n": 896,
+        "forecast": 0.6475900051186382,
+        "observed": 0.6261160714285714
       },
       {
-        "n": 864,
-        "forecast": 0.7488951056988106,
-        "observed": 0.7442129629629629
+        "n": 1099,
+        "forecast": 0.7492905116146513,
+        "observed": 0.7424931756141947
       },
       {
-        "n": 740,
-        "forecast": 0.8519508404761468,
-        "observed": 0.8702702702702703
+        "n": 952,
+        "forecast": 0.8518285384298344,
+        "observed": 0.8739495798319328
       },
       {
-        "n": 889,
-        "forecast": 0.9542481433383712,
-        "observed": 0.9673790776152981
+        "n": 1175,
+        "forecast": 0.9543465166116387,
+        "observed": 0.963404255319149
       }
     ],
     "warning": "Correlated thresholds; not independent observations or betting hit rate"
@@ -1268,7 +1248,7 @@
         "market_accuracy": 0.6363636363636364,
         "model_brier": 0.21767031555288235,
         "model_log_loss": 0.6254958807502445,
-        "market_brier": 0.2192043986343436,
+        "market_brier": 0.21920439863434363,
         "market_log_loss": 0.628839475309661
       },
       "alpha.8-matched-control:bovada:spreads": {
@@ -1282,7 +1262,7 @@
         "same_directional_sample_n": 6,
         "model_accuracy": 0.5,
         "market_accuracy": 0.16666666666666666,
-        "model_mae": 9.943042551631725,
+        "model_mae": 9.943042551631727,
         "market_line_mae": 9.863636363636363,
         "note": "Directional and point-error comparison only; no calibrated spread/total probability."
       },
@@ -1360,7 +1340,7 @@
         "market_accuracy": 0.6363636363636364,
         "model_brier": 0.21767031555288235,
         "model_log_loss": 0.6254958807502445,
-        "market_brier": 0.21463705786406184,
+        "market_brier": 0.2146370578640619,
         "market_log_loss": 0.6216433327215345
       },
       "alpha.8-matched-control:fanduel:spreads": {
@@ -1578,7 +1558,7 @@
         "same_directional_sample_n": 28,
         "model_accuracy": 0.6071428571428571,
         "market_accuracy": 0.7142857142857143,
-        "model_brier": 0.22564233826783645,
+        "model_brier": 0.22564233826783647,
         "model_log_loss": 0.639123586787347,
         "market_brier": 0.23222310541787802,
         "market_log_loss": 0.6575369673306717
@@ -1738,8 +1718,8 @@
         "same_directional_sample_n": 14,
         "model_accuracy": 0.5,
         "market_accuracy": 0.6428571428571429,
-        "model_brier": 0.2938462225923802,
-        "model_log_loss": 0.7961041209907928,
+        "model_brier": 0.2938462225923801,
+        "model_log_loss": 0.7961041209907925,
         "market_brier": 0.2732401593874688,
         "market_log_loss": 0.7443179355371434
       },
@@ -1789,7 +1769,7 @@
         "model_brier": 0.2078355300678843,
         "model_log_loss": 0.599879539661811,
         "market_brier": 0.22901571638496898,
-        "market_log_loss": 0.6494296176339578
+        "market_log_loss": 0.6494296176339577
       },
       "alpha.8-conditional-calibration:bovada:REB": {
         "matched": 19,
@@ -1804,7 +1784,7 @@
         "market_accuracy": 0.5263157894736842,
         "model_brier": 0.27324549182029206,
         "model_log_loss": 0.7547175089047125,
-        "market_brier": 0.23211472935735922,
+        "market_brier": 0.23211472935735927,
         "market_log_loss": 0.6557775162995959
       },
       "alpha.8-conditional-calibration:draftkings:3PM": {
@@ -1872,88 +1852,88 @@
         "market_log_loss": 0.7692117327076616
       },
       "alpha.8-conditional-calibration:fanduel:3PM": {
-        "matched": 22,
-        "unique_games": 3,
+        "matched": 28,
+        "unique_games": 4,
         "pushes": 0,
-        "model_directional_n": 22,
-        "market_directional_n": 22,
+        "model_directional_n": 28,
+        "market_directional_n": 28,
         "model_ties": 0,
         "market_ties": 0,
-        "same_directional_sample_n": 22,
-        "model_accuracy": 0.5909090909090909,
-        "market_accuracy": 0.5909090909090909,
-        "model_brier": 0.23072294655317221,
-        "model_log_loss": 0.6492130944595917,
-        "market_brier": 0.23677449307915086,
-        "market_log_loss": 0.6669063007843062
+        "same_directional_sample_n": 28,
+        "model_accuracy": 0.5357142857142857,
+        "market_accuracy": 0.5714285714285714,
+        "model_brier": 0.2540487532650472,
+        "model_log_loss": 0.6983972433344527,
+        "market_brier": 0.24756327685619664,
+        "market_log_loss": 0.6888174934631683
       },
       "alpha.8-conditional-calibration:fanduel:AST": {
-        "matched": 13,
-        "unique_games": 3,
-        "pushes": 0,
-        "model_directional_n": 13,
-        "market_directional_n": 12,
-        "model_ties": 0,
-        "market_ties": 1,
-        "same_directional_sample_n": 12,
-        "model_accuracy": 0.75,
-        "market_accuracy": 0.75,
-        "model_brier": 0.19923207043173094,
-        "model_log_loss": 0.5840031582770844,
-        "market_brier": 0.23036037355586103,
-        "market_log_loss": 0.6535912465161838
-      },
-      "alpha.8-conditional-calibration:fanduel:PRA": {
-        "matched": 7,
-        "unique_games": 3,
-        "pushes": 0,
-        "model_directional_n": 7,
-        "market_directional_n": 7,
-        "model_ties": 0,
-        "market_ties": 0,
-        "same_directional_sample_n": 7,
-        "model_accuracy": 0.5714285714285714,
-        "market_accuracy": 0.42857142857142855,
-        "model_brier": 0.22824846252567074,
-        "model_log_loss": 0.6475295460920588,
-        "market_brier": 0.2523697780973352,
-        "market_log_loss": 0.6978899946010498
-      },
-      "alpha.8-conditional-calibration:fanduel:Pts": {
-        "matched": 5,
-        "unique_games": 2,
-        "pushes": 0,
-        "model_directional_n": 5,
-        "market_directional_n": 3,
-        "model_ties": 0,
-        "market_ties": 2,
-        "same_directional_sample_n": 3,
-        "model_accuracy": 0.3333333333333333,
-        "market_accuracy": 0.3333333333333333,
-        "model_brier": 0.252993738969644,
-        "model_log_loss": 0.6985434086602397,
-        "market_brier": 0.25507535219612026,
-        "market_log_loss": 0.7033133584791896
-      },
-      "alpha.8-conditional-calibration:fanduel:REB": {
         "matched": 17,
-        "unique_games": 3,
+        "unique_games": 4,
         "pushes": 0,
         "model_directional_n": 17,
         "market_directional_n": 16,
         "model_ties": 0,
         "market_ties": 1,
         "same_directional_sample_n": 16,
-        "model_accuracy": 0.5625,
-        "market_accuracy": 0.375,
-        "model_brier": 0.25762661025871053,
-        "model_log_loss": 0.708955362884781,
-        "market_brier": 0.26656022146924074,
-        "market_log_loss": 0.7268254556661685
+        "model_accuracy": 0.625,
+        "market_accuracy": 0.6875,
+        "model_brier": 0.21119839118025324,
+        "model_log_loss": 0.6089424550891751,
+        "market_brier": 0.2362330558467312,
+        "market_log_loss": 0.6654427956218284
+      },
+      "alpha.8-conditional-calibration:fanduel:PRA": {
+        "matched": 10,
+        "unique_games": 4,
+        "pushes": 0,
+        "model_directional_n": 10,
+        "market_directional_n": 10,
+        "model_ties": 0,
+        "market_ties": 0,
+        "same_directional_sample_n": 10,
+        "model_accuracy": 0.5,
+        "market_accuracy": 0.5,
+        "model_brier": 0.24128702815378467,
+        "model_log_loss": 0.6744419585302316,
+        "market_brier": 0.24894296401956018,
+        "market_log_loss": 0.6910297712174321
+      },
+      "alpha.8-conditional-calibration:fanduel:Pts": {
+        "matched": 7,
+        "unique_games": 3,
+        "pushes": 0,
+        "model_directional_n": 7,
+        "market_directional_n": 5,
+        "model_ties": 0,
+        "market_ties": 2,
+        "same_directional_sample_n": 5,
+        "model_accuracy": 0.6,
+        "market_accuracy": 0.6,
+        "model_brier": 0.22904143002575575,
+        "model_log_loss": 0.6502521481766818,
+        "market_brier": 0.24948995622543496,
+        "market_log_loss": 0.6921352571592935
+      },
+      "alpha.8-conditional-calibration:fanduel:REB": {
+        "matched": 20,
+        "unique_games": 4,
+        "pushes": 0,
+        "model_directional_n": 20,
+        "market_directional_n": 19,
+        "model_ties": 0,
+        "market_ties": 1,
+        "same_directional_sample_n": 19,
+        "model_accuracy": 0.631578947368421,
+        "market_accuracy": 0.47368421052631576,
+        "model_brier": 0.24212129322944081,
+        "model_log_loss": 0.6773453585214593,
+        "market_brier": 0.25462494980698747,
+        "market_log_loss": 0.7027016813220006
       }
     },
     "warning": "Matched pre-forecast quotes only; player probabilities conditional on observed appearance. No staking or profitability evaluation.",
-    "eligible_quote_rows": 14543
+    "eligible_quote_rows": 15080
   },
   "status": "completed"
 }

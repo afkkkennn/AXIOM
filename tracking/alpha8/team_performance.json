@@ -1,6 +1,6 @@
 {
   "settled_forecasts": 99,
-  "unsettled_forecasts": 12,
+  "unsettled_forecasts": 18,
   "by_model": {
     "alpha.6-calibrated-live": {
       "forecast_count": 33,

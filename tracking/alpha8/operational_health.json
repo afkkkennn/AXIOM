@@ -1,82 +1,82 @@
 {
-  "started_at": "2026-12-08T01:58:05.585945+00:00",
-  "finished_at": "2026-12-08T01:59:55.432598+00:00",
-  "code_revision": "426bfcb4f5221a2d42b87736ba564adc4ccd4c48",
+  "started_at": "2026-12-08T18:17:58.667376+00:00",
+  "finished_at": "2026-12-08T18:19:16.224874+00:00",
+  "code_revision": "af398e4d4ffbbd64ee8480b4dbf1af86a5016122",
   "stages": [
     {
       "stage": "odds",
-      "started_at": "2026-12-08T01:58:05.585956+00:00",
+      "started_at": "2026-12-08T18:17:58.667387+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-08T01:58:08.006078+00:00"
+      "finished_at": "2026-12-08T18:18:00.889189+00:00"
     },
     {
       "stage": "teams",
-      "started_at": "2026-12-08T01:58:08.006100+00:00",
+      "started_at": "2026-12-08T18:18:00.889211+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-08T01:58:58.846391+00:00"
+      "finished_at": "2026-12-08T18:18:34.937006+00:00"
     },
     {
       "stage": "settlement",
-      "started_at": "2026-12-08T01:58:58.846413+00:00",
+      "started_at": "2026-12-08T18:18:34.937031+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-08T01:59:00.915559+00:00"
+      "finished_at": "2026-12-08T18:18:36.805398+00:00"
     },
     {
       "stage": "players",
-      "started_at": "2026-12-08T01:59:00.915581+00:00",
+      "started_at": "2026-12-08T18:18:36.805422+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-08T01:59:52.912285+00:00"
+      "finished_at": "2026-12-08T18:19:14.456464+00:00"
     },
     {
       "stage": "markets",
-      "started_at": "2026-12-08T01:59:52.912307+00:00",
+      "started_at": "2026-12-08T18:19:14.456488+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-08T01:59:55.432577+00:00"
+      "finished_at": "2026-12-08T18:19:16.224850+00:00"
     }
   ],
   "odds": {
     "status": "captured",
-    "captured_rows": 537,
-    "unmatched_events": 4,
-    "remaining_quota": "277",
+    "captured_rows": 926,
+    "unmatched_events": 0,
+    "remaining_quota": "264",
     "errors": [],
     "source": "https://api.the-odds-api.com/v4/sports/basketball_nba"
   },
   "team_performance": {
-    "settled_forecasts": 99,
-    "unsettled_forecasts": 18,
+    "settled_forecasts": 111,
+    "unsettled_forecasts": 6,
     "by_model": {
       "alpha.6-calibrated-live": {
-        "forecast_count": 33,
-        "unique_games": 33,
-        "accuracy": 0.5757575757575758,
-        "brier": 0.24847506247952644,
-        "log_loss": 0.695384004796768,
-        "margin_mae": 9.505380648406172,
-        "total_mae": 13.990600882668039
+        "forecast_count": 37,
+        "unique_games": 37,
+        "accuracy": 0.5675675675675675,
+        "brier": 0.25314633479464155,
+        "log_loss": 0.704674861198378,
+        "margin_mae": 10.26272139394344,
+        "total_mae": 14.11770871191504
       },
       "alpha.8-adaptive-shadow": {
-        "forecast_count": 33,
-        "unique_games": 33,
-        "accuracy": 0.5454545454545454,
-        "brier": 0.252414848924893,
-        "log_loss": 0.7059402007844018,
-        "margin_mae": 9.663190043293495,
-        "total_mae": 13.930649545486759
+        "forecast_count": 37,
+        "unique_games": 37,
+        "accuracy": 0.5405405405405406,
+        "brier": 0.25745178774567756,
+        "log_loss": 0.7156109623772405,
+        "margin_mae": 10.3849682320502,
+        "total_mae": 14.095707643203545
       },
       "alpha.8-matched-control": {
-        "forecast_count": 33,
-        "unique_games": 33,
-        "accuracy": 0.5757575757575758,
-        "brier": 0.24847506247952644,
-        "log_loss": 0.695384004796768,
-        "margin_mae": 9.505380648406172,
-        "total_mae": 13.990600882668039
+        "forecast_count": 37,
+        "unique_games": 37,
+        "accuracy": 0.5675675675675675,
+        "brier": 0.25314633479464155,
+        "log_loss": 0.704674861198378,
+        "margin_mae": 10.26272139394344,
+        "total_mae": 14.11770871191504
       }
     },
     "paired_injury_comparison": {
@@ -84,23 +84,23 @@
       "status": "awaiting paired actual results"
     },
     "paired_adaptive_comparison": {
-      "matched_games": 33,
-      "matched_dates": 6,
+      "matched_games": 37,
+      "matched_dates": 7,
       "control": {
-        "accuracy": 0.5757575757575758,
-        "brier": 0.24847506247952644,
-        "log_loss": 0.695384004796768,
-        "margin_mae": 9.505380648406172,
-        "total_mae": 13.990600882668039
+        "accuracy": 0.5675675675675675,
+        "brier": 0.25314633479464155,
+        "log_loss": 0.704674861198378,
+        "margin_mae": 10.26272139394344,
+        "total_mae": 14.11770871191504
       },
       "challenger": {
-        "accuracy": 0.5454545454545454,
-        "brier": 0.252414848924893,
-        "log_loss": 0.7059402007844018,
-        "margin_mae": 9.663190043293495,
-        "total_mae": 13.930649545486759
+        "accuracy": 0.5405405405405406,
+        "brier": 0.25745178774567756,
+        "log_loss": 0.7156109623772405,
+        "margin_mae": 10.3849682320502,
+        "total_mae": 14.095707643203545
       },
-      "delta_log_loss_challenger_minus_control": 0.010556195987633715,
+      "delta_log_loss_challenger_minus_control": 0.010936101178862513,
       "status": "research only; no automatic promotion"
     }
   },
@@ -130,9 +130,9 @@
       }
     ],
     "source": {
-      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/be67ce5eb66e7bca2fe9dc381a7dafcf546ae84d/nba/player_box/parquet/player_box_2027.parquet",
-      "git_blob": "1758a31e015d5526abbc1377d714bdc58899e11b",
-      "sha256": "8cca46b32d9a0aa7ffb141b63f2621e943dbd9ea80fc8a7122c2a809f23272fa"
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/292efcf01b52be44d8da3a1d661fc1c8b95ce1e4/nba/player_box/parquet/player_box_2027.parquet",
+      "git_blob": "f9cc1274e02ff805a5feb2adb88f8ac4f292c927",
+      "sha256": "8969a12860007e4c368fa25931d2e2e3bfa3f7d7d4702dbebb71a7872c3f1b4e"
     },
     "manifest": [
       {
@@ -151,70 +151,70 @@
         "git_blob": "121dcfd61ab4221c357e142d18b73a1cec14723c"
       },
       {
-        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-data/efa93c618c0af64f2a92d66d51e3d4f026e4ab9e/nba_stats/injury_report/parquet/injury_report_2027.parquet",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-data/5d4b2f18eb83747abfdafaf271446e3650045a8b/nba_stats/injury_report/parquet/injury_report_2027.parquet",
         "git_blob": "6c7576db224650a67d406f1c20da06c55fd2c354",
         "sha256": "3e68db6b6ae7bd63a039f22b3f3584b37c76c24f5d8db9c239f071097ea36765",
-        "retrieved_at_utc": "2026-12-08T01:59:51.524964+00:00"
+        "retrieved_at_utc": "2026-12-08T18:19:13.473337+00:00"
       }
     ],
     "warning": "Conditional props; rotation proxy not added to champion"
   },
   "prop_performance": {
-    "n": 19040,
-    "unique_games": 33,
-    "brier": 0.10314828918241131,
-    "log_loss": 0.32664532936993645,
-    "accuracy": 0.8539390756302521,
+    "n": 21504,
+    "unique_games": 37,
+    "brier": 0.10294071590383516,
+    "log_loss": 0.3257849473998175,
+    "accuracy": 0.8539806547619048,
     "calibration_bins": [
       {
-        "n": 8319,
-        "forecast": 0.027688606455423544,
-        "observed": 0.02500300516889049
+        "n": 9413,
+        "forecast": 0.027657610921228804,
+        "observed": 0.023796876659938383
       },
       {
-        "n": 2049,
-        "forecast": 0.1412331203808979,
-        "observed": 0.1268911664226452
+        "n": 2326,
+        "forecast": 0.14144104658022116,
+        "observed": 0.12467755803955288
       },
       {
-        "n": 1590,
-        "forecast": 0.23839418075854873,
-        "observed": 0.2320754716981132
+        "n": 1791,
+        "forecast": 0.23834010796261498,
+        "observed": 0.22780569514237856
       },
       {
-        "n": 1184,
-        "forecast": 0.3529419077913977,
-        "observed": 0.32094594594594594
+        "n": 1337,
+        "forecast": 0.35275872489078514,
+        "observed": 0.3223635003739716
       },
       {
-        "n": 934,
-        "forecast": 0.44828771587020055,
-        "observed": 0.42505353319057815
+        "n": 1059,
+        "forecast": 0.44840611705494443,
+        "observed": 0.4164305949008499
       },
       {
-        "n": 842,
-        "forecast": 0.546247695172463,
-        "observed": 0.5415676959619953
+        "n": 958,
+        "forecast": 0.5462079193233162,
+        "observed": 0.5365344467640919
       },
       {
-        "n": 896,
-        "forecast": 0.6475900051186382,
-        "observed": 0.6261160714285714
+        "n": 1012,
+        "forecast": 0.6472426459802828,
+        "observed": 0.6156126482213439
       },
       {
-        "n": 1099,
-        "forecast": 0.7492905116146513,
-        "observed": 0.7424931756141947
+        "n": 1238,
+        "forecast": 0.7493195131488737,
+        "observed": 0.7390953150242326
       },
       {
-        "n": 952,
-        "forecast": 0.8518285384298344,
-        "observed": 0.8739495798319328
+        "n": 1068,
+        "forecast": 0.8516494312903548,
+        "observed": 0.8717228464419475
       },
       {
-        "n": 1175,
-        "forecast": 0.9543465166116387,
-        "observed": 0.963404255319149
+        "n": 1302,
+        "forecast": 0.953986868932563,
+        "observed": 0.9592933947772657
       }
     ],
     "warning": "Correlated thresholds; not independent observations or betting hit rate"
@@ -1933,7 +1933,7 @@
       }
     },
     "warning": "Matched pre-forecast quotes only; player probabilities conditional on observed appearance. No staking or profitability evaluation.",
-    "eligible_quote_rows": 15080
+    "eligible_quote_rows": 16006
   },
   "status": "completed"
 }

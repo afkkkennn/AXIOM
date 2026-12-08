@@ -24,9 +24,9 @@
     }
   ],
   "source": {
-    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/be67ce5eb66e7bca2fe9dc381a7dafcf546ae84d/nba/player_box/parquet/player_box_2027.parquet",
-    "git_blob": "1758a31e015d5526abbc1377d714bdc58899e11b",
-    "sha256": "8cca46b32d9a0aa7ffb141b63f2621e943dbd9ea80fc8a7122c2a809f23272fa"
+    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/292efcf01b52be44d8da3a1d661fc1c8b95ce1e4/nba/player_box/parquet/player_box_2027.parquet",
+    "git_blob": "f9cc1274e02ff805a5feb2adb88f8ac4f292c927",
+    "sha256": "8969a12860007e4c368fa25931d2e2e3bfa3f7d7d4702dbebb71a7872c3f1b4e"
   },
   "manifest": [
     {
@@ -45,10 +45,10 @@
       "git_blob": "121dcfd61ab4221c357e142d18b73a1cec14723c"
     },
     {
-      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-data/efa93c618c0af64f2a92d66d51e3d4f026e4ab9e/nba_stats/injury_report/parquet/injury_report_2027.parquet",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-data/5d4b2f18eb83747abfdafaf271446e3650045a8b/nba_stats/injury_report/parquet/injury_report_2027.parquet",
       "git_blob": "6c7576db224650a67d406f1c20da06c55fd2c354",
       "sha256": "3e68db6b6ae7bd63a039f22b3f3584b37c76c24f5d8db9c239f071097ea36765",
-      "retrieved_at_utc": "2026-12-08T01:59:51.524964+00:00"
+      "retrieved_at_utc": "2026-12-08T18:19:13.473337+00:00"
     }
   ],
   "warning": "Conditional props; rotation proxy not added to champion"

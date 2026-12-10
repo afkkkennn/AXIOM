@@ -13,7 +13,7 @@ from sklearn.linear_model import Ridge,LogisticRegression
 from axiom.historical import fetch,normalize,team_features,HASHES,MODELS,REPO,TEAMS,ALIASES
 from axiom.ingest import git_blob_sha
 from axiom.simulation import score_draws,summarize_scores
-from axiom.ledger import append
+from axiom.ledger import append,read_rows
 
 ET=ZoneInfo('America/New_York')
 UTC=dt.timezone.utc
@@ -44,6 +44,10 @@ def schedule(now,hours=36):
             if set(teams.values())<=TEAMS and len(set(teams.values()))==2:
                 games[str(e['id'])]=dict(game_id='espn:'+str(e['id']),date=pd.Timestamp(tip.astimezone(ET).date()),tipoff=tip,home=teams['home'],away=teams['away'])
     return sorted(games.values(),key=lambda g:g['tipoff'])
+def require_fresh(latest,today,max_age_days=3,label='Current data'):
+    if pd.isna(latest) or (today-latest).days>max_age_days:
+        raise ValueError(f'{label} stale or missing: {latest}')
+    return latest
 def dummy_pair(g,season):
     # Only generates pregames for this date; never append dummy rows to actual history.
     rows=[]
@@ -70,10 +74,9 @@ def main():
     f,_=team_features(hist);m,s,cal,tm,res=train_models(f)
     current=current_teams(season,manifest);current=current[current.Date<today]
     latest=current.Date.max()
-    if pd.isna(latest) or (today-latest).days>3:raise ValueError(f'Current team data stale or missing: {latest}')
+    require_fresh(latest,today,label='Current team data')
     all_actual=pd.concat([hist,current],ignore_index=True)
-    existing=pd.read_csv(a.ledger,dtype={'game_id':str}) if Path(a.ledger).exists() else pd.DataFrame(columns=['forecast_id'])
-    ids=set(existing.forecast_id)
+    ids={row['forecast_id'] for row in read_rows(a.ledger)}
     for date in sorted(set(g['date'] for g in games)):
         valid=[]
         for g in [x for x in games if x['date']==date]:

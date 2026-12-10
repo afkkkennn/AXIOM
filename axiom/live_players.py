@@ -10,7 +10,8 @@ import pandas as pd
 import requests
 from axiom.historical import HASHES,fetch,normalize,player_benchmark,REPO
 from axiom.ingest import git_blob_sha
-from axiom.live import schedule,get,ET,UTC,ALIASES
+from axiom.live import schedule,get,ET,UTC,ALIASES,require_fresh
+from axiom.ledger import append_many,read_rows
 from axiom.simulation import player_draws
 MODEL='alpha.7-opponent-conditional'
 STATS=['Pts','REB','AST','3PM']
@@ -62,7 +63,7 @@ def main():
         (out/'report.json').write_text(json.dumps({'status':'no_upcoming_games','n':0}));return
     old=pd.concat([normalize(fetch(y,'player_box',manifest),y,'player_box') for y in [2024,2025,2026]],ignore_index=True)
     current,source=current_boxes(season);current=current[current.Date<today];latest=current.Date.max()
-    if pd.isna(latest) or (today-latest).days>3:raise ValueError('Current player data stale')
+    require_fresh(latest,today,label='Current player data')
     cal_data=old[old.Season<=2025].copy();cal_data.loc[cal_data.Season==2025,'Season']=2026;_,cp=player_benchmark(cal_data)
     res=cp[[k+'_actual' for k in STATS]].to_numpy()-cp[[k+'_opponent' for k in STATS]].to_numpy()
     bins=np.digitize(cp.Pts_opponent,[5,12,20])
@@ -82,7 +83,7 @@ def main():
             if not players:raise ValueError('Empty roster')
             rosters[t]=players;roster_refs[t]={'url':url,'sha256':hashlib.sha256(rr.content).hexdigest()}
         except (requests.RequestException,ValueError,TypeError) as e:skips.append({'team':t,'reason':f'Roster unavailable: {type(e).__name__}'})
-    ledger=Path('tracking/player_predictions.csv');previous=pd.read_csv(ledger,dtype={'player_id':str,'game_id':str}) if ledger.exists() else pd.DataFrame(columns=FIELDS);seen=set(previous.forecast_id);new=[]
+    ledger=Path('tracking/player_predictions.csv');previous=read_rows(ledger,FIELDS);seen={row['forecast_id'] for row in previous};new=[]
     for g in games:
         for t,opp in [(g['home'],g['away']),(g['away'],g['home'])]:
             for pid,name in rosters.get(t,{}).items():
@@ -101,7 +102,7 @@ def main():
                     r[k+'_mean']=float((list(pr)+[pr[:3].sum()])[j]);r[k+'_p10'],r[k+'_p90']=map(float,np.quantile(draws[:,j],[.1,.9]))
                 rows.append(r)
                 if fid not in seen:new.append(r);seen.add(fid)
-    if new:pd.concat([previous,pd.DataFrame(new,columns=FIELDS)],ignore_index=True).to_csv(ledger,index=False)
+    append_many(ledger,new,fields=FIELDS)
     summary={'n':len(rows),'new':len(new),'known_rosters':len(rosters),'skipped':len(skips),'latest_box_score_date':str(latest.date()),'source':source,'rosters':roster_refs,'injury_source':{'url':INJURIES,'sha256':inj_hash,'note':inj_note},'historical_manifest':manifest,'warning':'Predictions conditional on appearance; roster membership does not establish availability; no injury minutes redistribution'}
     (out/'report.json').write_text(json.dumps(summary,indent=2));pd.DataFrame(rows,columns=FIELDS).to_csv(out/'predictions.csv',index=False);(out/'skipped.json').write_text(json.dumps(skips,indent=2));print(json.dumps(summary,indent=2))
 if __name__=='__main__':main()

@@ -10,9 +10,9 @@ import pandas as pd
 from scipy.special import expit,logit
 from sklearn.linear_model import Ridge,LogisticRegression
 from axiom.historical import HASHES,fetch,normalize,team_features,MODELS
-from axiom.live import UTC,ET,schedule,current_teams,dummy_pair
+from axiom.live import UTC,ET,schedule,current_teams,dummy_pair,require_fresh
 from axiom.official_injuries import source,eastern,index_reports,snapshot,player_history,build_features,STATUS,EXTRA
-from axiom.ledger import append
+from axiom.ledger import append,read_rows
 MODEL='alpha.7-injury-shadow-T90'
 CONTROL='alpha.7-matched-control-T90'
 OUT=Path('reports/injury_shadow')
@@ -81,7 +81,7 @@ def main():
         if s is None:skip.append({'game_id':g['game_id'],'reason':'No fresh submitted T-90 snapshots for both teams'})
         else:candidates.append((g,s))
     if not candidates:return finish('no_eligible_report_pairs',[])
-    ledger=Path('tracking/predictions.csv');old=pd.read_csv(ledger);seen=set(old.forecast_id)
+    ledger=Path('tracking/predictions.csv');seen={row['forecast_id'] for row in read_rows(ledger)}
     candidates=[(g,s) for g,s in candidates if not any(g['game_id']+':'+m in seen for m in [MODEL,CONTROL])]
     if not candidates:return finish('already_recorded',[])
     ts=[];rr=[];ps=[];tips={}
@@ -92,10 +92,10 @@ def main():
     historical=pd.concat(ts,ignore_index=True);f,_=team_features(historical)
     inj,_,_=build_features(historical,tips,pd.concat(ps,ignore_index=True),pd.concat(rr,ignore_index=True));models=train(f,inj)
     teams=current_teams(season,manifest);teams=teams[teams.Date<today]
-    if teams.empty or (today-teams.Date.max()).days>3:raise ValueError('Current team boxes stale')
+    require_fresh(teams.Date.max() if not teams.empty else pd.NaT,today,label='Current team boxes')
     current=player_history(source(season,'player_game_logs',manifest,dynamic=True))
     current=current[current.Date<today]
-    if current.empty or (today-current.Date.max()).days>3:raise ValueError('Current player logs stale')
+    require_fresh(current.Date.max() if not current.empty else pd.NaT,today,label='Current player logs')
     player=pd.concat([ps[-1],current],ignore_index=True).sort_values('Date');hist=pd.concat([historical,teams],ignore_index=True)
     season_start=pd.Timestamp(season-1,7,1);recorded=[]
     for g,s in candidates:

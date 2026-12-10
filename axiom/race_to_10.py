@@ -13,6 +13,28 @@ FINAL={"STATUS_FINAL","STATUS_FINAL_OVERTIME"}
 TEAM_ID={"DET":"8","ATL":"1"}
 UTC=dt.timezone.utc
 
+def default_as_of(now=None):
+    return now or dt.datetime.now(UTC)
+
+def parse_as_of(value=None,now=None):
+    if value is None:return default_as_of(now)
+    as_of=dt.datetime.fromisoformat(value.replace("Z","+00:00"))
+    if as_of.tzinfo is None:raise ValueError("as-of must contain timezone")
+    return as_of
+
+def season_candidates(as_of):
+    as_of=as_of.astimezone(UTC)
+    season=as_of.year if as_of.month>=7 else as_of.year-1
+    return [(season,2),(season,3),(season-1,3),(season-1,2)]
+
+def build_parser():
+    pa=argparse.ArgumentParser()
+    pa.add_argument("--team",default="DET",choices=sorted(TEAM_ID))
+    pa.add_argument("--count",type=int,default=20)
+    pa.add_argument("--as-of-utc",default=None)
+    pa.add_argument("--out",default=None)
+    return pa
+
 def api(path,**params):
     r=requests.get(API+path,params=params,timeout=(15,45),headers={"User-Agent":"AXIOM-research (public ESPN scoring replay)"})
     r.raise_for_status()
@@ -87,18 +109,12 @@ def race(game):
                 "event":x.get("text",""),"url":url,"q1_scored_events":len(q1),"plays_count":len(p)}
     return {"status":"unverified","reason":"Neither team reached ten in available Q1 play list","url":url}
 
-def main():
-    pa=argparse.ArgumentParser()
-    pa.add_argument("--team",default="DET",choices=sorted(TEAM_ID))
-    pa.add_argument("--count",type=int,default=20)
-    pa.add_argument("--as-of-utc",default="2026-11-22T13:29:00+00:00")
-    pa.add_argument("--out",default=None)
-    a=pa.parse_args()
+def main(argv=None):
+    a=build_parser().parse_args(argv)
     if a.out is None:a.out=f"reports/race_to_10_{a.team.lower()}_last{a.count}.json"
-    as_of=dt.datetime.fromisoformat(a.as_of_utc.replace("Z","+00:00"))
-    if as_of.tzinfo is None:raise ValueError("as-of must contain timezone")
+    as_of=parse_as_of(a.as_of_utc)
     all_games=[]
-    for season,kind in [(2027,2),(2026,3),(2026,2),(2025,3)]:
+    for season,kind in season_candidates(as_of):
         part=schedule(a.team,season,kind)
         print(f"schedule {season} type={kind}: {len(part)} completed")
         all_games.extend(part)

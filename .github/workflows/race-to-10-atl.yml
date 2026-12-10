@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install 'requests>=2.31'
-      - run: python -m axiom.race_to_10 --team ATL --count 20 --as-of-utc 2026-11-22T13:29:00+00:00
+      - run: python -m axiom.race_to_10 --team ATL --count 20
       - uses: actions/upload-artifact@v4
         with:
           name: atl-race-to-10-last20

@@ -10,7 +10,7 @@ import pandas as pd
 import requests
 from scipy.special import expit,logit
 from sklearn.linear_model import Ridge,LogisticRegression
-from axiom.historical import fetch,normalize,team_features,HASHES,MODELS,REPO,TEAMS,ALIASES
+from axiom.historical import fetch,normalize,team_features,HASHES,MODELS,REPO,TEAMS,ALIASES,_session,_cache_dir
 from axiom.ingest import git_blob_sha
 from axiom.simulation import score_draws,summarize_scores
 from axiom.ledger import append, append_many
@@ -21,16 +21,31 @@ UTC=dt.timezone.utc
 SCOREBOARD='https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard'
 MODEL='alpha.6-calibrated-live'
 def get(url,**kw):
-    r=requests.get(url,timeout=(15,90),**kw);r.raise_for_status();return r
-def current_teams(y,manifest):
+    r=_session().get(url,timeout=(15,90),**kw);r.raise_for_status();return r
+def _fetch_current_parquet(kind,y):
     api=f'https://api.github.com/repos/{REPO}'
     ref=get(api+'/git/ref/heads/main').json()['object']['sha']
-    path=f'nba/team_box/parquet/team_box_{y}.parquet'
-    tree=get(api+f'/git/trees/{ref}',params={'recursive':'1'}).json()
-    entry=next(x for x in tree['tree'] if x['path']==path)
-    url=f'https://raw.githubusercontent.com/{REPO}/{ref}/{path}';raw=get(url).content
-    if git_blob_sha(raw)!=entry['sha']:raise ValueError('Current data hash mismatch')
-    manifest.append(dict(url=url,git_blob=entry['sha'],sha256=hashlib.sha256(raw).hexdigest(),retrieved_at_utc=dt.datetime.now(UTC).isoformat()))
+    fname=f'{kind}_{y}.parquet';path=f'nba/{kind}/parquet/{fname}'
+    tree=get(api+f'/git/trees/{ref}:nba/{kind}/parquet').json()
+    entry=next(x for x in tree['tree'] if x['path']==fname)
+    url=f'https://raw.githubusercontent.com/{REPO}/{ref}/{path}'
+    cdir=_cache_dir();cpath=cdir/f'{kind}_{y}_{entry["sha"]}.parquet' if cdir else None
+    raw=None
+    if cpath and cpath.exists():
+        data=cpath.read_bytes()
+        if git_blob_sha(data)==entry['sha']:raw=data
+    if raw is None:
+        raw=get(url).content
+        if git_blob_sha(raw)!=entry['sha']:raise ValueError(f'Current {kind} data hash mismatch')
+        if cpath:
+            try:
+                cdir.mkdir(parents=True,exist_ok=True)
+                tmp=cpath.with_suffix('.tmp');tmp.write_bytes(raw);tmp.replace(cpath)
+            except OSError:pass
+    return raw,url,entry['sha']
+def current_teams(y,manifest):
+    raw,url,sha=_fetch_current_parquet('team_box',y)
+    manifest.append(dict(url=url,git_blob=sha,sha256=hashlib.sha256(raw).hexdigest(),retrieved_at_utc=dt.datetime.now(UTC).isoformat()))
     return normalize(pd.read_parquet(io.BytesIO(raw)),y,'team_box')
 def schedule(now,hours=36):
     games={}

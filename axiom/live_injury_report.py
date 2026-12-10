@@ -7,6 +7,7 @@ import io
 import json
 import re
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlsplit
 import pandas as pd
@@ -25,6 +26,7 @@ STATUS={'out','doubtful','questionable','probable','available'}
 OUT=Path('tracking/alpha8')
 def name_key(s):
     return ''.join(c for c in unicodedata.normalize('NFKD',str(s)).casefold() if c.isalnum() and not unicodedata.combining(c))
+TEAM_KEYS={name_key(k):v for k,v in TEAMS.items()}
 def player_key(s):
     # Official report uses surname, given names (including suffix before comma).
     if ',' in s:
@@ -38,8 +40,15 @@ def report_time(url):
 def candidates(html,now):
     urls={m.group(0) for m in URL_RE.finditer(html.replace('\\/','/'))}
     return sorted((u for u in urls if dt.timedelta(0)<=now-report_time(u)<=dt.timedelta(hours=8)),key=report_time,reverse=True)
+_SESSION=None
+def _session():
+    global _SESSION
+    if _SESSION is None:
+        _SESSION=requests.Session()
+        _SESSION.headers.update({'User-Agent':'Mozilla/5.0 (compatible; AXIOM research)'})
+    return _SESSION
 def request(url):
-    r=requests.get(url,headers={'User-Agent':'Mozilla/5.0 (compatible; AXIOM research)'},timeout=(10,25))
+    r=_session().get(url,timeout=(10,25))
     r.raise_for_status()
     if urlsplit(r.url).hostname not in {'www.nba.com','nba.com',HOST,'site.api.espn.com'}:raise ValueError('Unexpected redirect')
     return r
@@ -54,11 +63,13 @@ def parse_cells(rows):
             if day!=new_day:day=new_day;matchup=team=None
         if re.fullmatch(r'[A-Z]{2,4}@[A-Z]{2,4}',m):
             if matchup!=m:matchup=m;team=None
-        if tm in TEAMS:team=TEAMS[tm]
-        elif tm and tm!='Team':team=None
+        team_code=TEAMS.get(tm) or TEAM_KEYS.get(name_key(tm))
+        if team_code:team=team_code
+        elif tm and tm not in ('Team','TEAM'):team=None
         full=' '.join(cells[i] or '' for i in (4,5,6)).upper()
-        marker='NOT YET SUBMITTED' in full
-        empty='NO INJURIES TO REPORT' in full
+        compact=full.replace(' ','')
+        marker='NOTYETSUBMITTED' in compact
+        empty='NOINJURIESTOREPORT' in compact
         if status.lower() not in STATUS and not marker and not empty:continue
         if not (day and matchup and team and team in matchup.split('@')):raise ValueError('Unresolved report row context')
         if status.lower() in STATUS and not player:raise ValueError('Missing player name')
@@ -75,23 +86,31 @@ def parse_pdf(raw,expected):
         if not m:raise ValueError('Missing report header timestamp')
         published=dt.datetime.strptime(' '.join(m.groups()),'%m/%d/%y %I:%M %p').replace(tzinfo=ET).astimezone(UTC)
         if published!=expected:raise ValueError('PDF header/URL timestamp mismatch')
+        starts=None
         for page in pdf.pages:
             words=page.extract_words()
             # Column labels locate the actual layout; horizontal ruling identifies row bands.
             heads={}
             for w in words:
-                if w['text'] in ('Matchup','Team','Player','Current','Reason') and page.height*.12<w['top']<page.height*.25:
-                    heads[w['text']]=w
-            if len(heads)!=5:raise ValueError('Missing PDF table headers')
-            y=heads['Team']['bottom']
-            # First two columns occupy the left 23% of the standard report.
-            starts=[0,page.width*.14,heads['Matchup']['x0']-3,heads['Team']['x0']-3,heads['Player']['x0']-3,heads['Current']['x0']-3,heads['Reason']['x0']-3,page.width]
-            if any(a>=b for a,b in zip(starts,starts[1:])):raise ValueError('Invalid column layout')
-            lines=sorted({round(float(e['top']),1) for e in page.edges if e.get('orientation')=='h' and e['x0']<=starts[4]+8 and e['x1']>=starts[6]+20 and y<e['top']<page.height*.94})
+                txt=w['text']
+                if page.height*.12<w['top']<page.height*.25:
+                    for key in ('Matchup','Team','Player','Current','Reason'):
+                        if txt==key or txt.startswith(key):heads[key]=w
+            if len(heads)==5:
+                y=heads['Team']['bottom']
+                # First two columns occupy the left 23% of the standard report.
+                starts=[0,page.width*.14,heads['Matchup']['x0']-3,heads['Team']['x0']-3,heads['Player']['x0']-3,heads['Current']['x0']-3,heads['Reason']['x0']-3,page.width]
+                if any(a>=b for a,b in zip(starts,starts[1:])):raise ValueError('Invalid column layout')
+            elif starts is None:
+                raise ValueError('Missing PDF table headers')
+            else:
+                # Continuation pages omit the table header row; start below the page title.
+                y=page.height*.11
+            lines=sorted({round(float(e['top']),1) for e in page.edges if e.get('orientation')=='h' and e['x1']-e['x0']>=40 and e['x0']>=starts[4]-8 and y<e['top']<page.height*.94})
             bounds=[y+2]
             for line in lines:
                 if line-bounds[-1]>2:bounds.append(line)
-            if len(bounds)<3:raise ValueError('Missing PDF row dividers')
+            if len(bounds)<2:raise ValueError('Missing PDF row dividers')
             for top,bottom in zip(bounds,bounds[1:]):
                 cells=[]
                 for left,right in zip(starts,starts[1:]):
@@ -109,7 +128,7 @@ def fetch_report(now):
             published=report_time(url)
             rows=parse_pdf(raw,published)
             return rows,dict(source_url=url,report_at_utc=published.isoformat(),retrieved_at_utc=dt.datetime.now(UTC).isoformat(),sha256=hashlib.sha256(raw).hexdigest())
-        except (ValueError,requests.RequestException) as exc:errors.append(type(exc).__name__)
+        except (ValueError,requests.RequestException) as exc:errors.append(f'{type(exc).__name__}({exc})')
     raise ValueError('No fresh parseable official report: '+','.join(errors))
 def resolve(rows,games,rosters,meta):
     records=[];coverage=[]
@@ -146,11 +165,15 @@ def save(report):
         from axiom.alpha8_players import append_rows
         append_rows(OUT/'injury_snapshots.csv',report['records'],['game_id','team','player','report_at_utc'])
         append_rows(OUT/'injury_coverage.csv',report['coverage'],['game_id','team','report_at_utc'])
+def _fetch_roster(team):
+    try:return team,roster_players(request(ROSTER.format(team=ESPN_ABBR.get(team,team).lower())).json())
+    except (ValueError,requests.RequestException):return team,{}
 def main():
     now=dt.datetime.now(UTC);games=schedule(now);rosters={}
-    for t in sorted({g[s] for g in games for s in ('home','away')}):
-        try:rosters[t]=roster_players(request(ROSTER.format(team=ESPN_ABBR.get(t,t).lower())).json())
-        except (ValueError,requests.RequestException):rosters[t]={}
+    teams=sorted({g[s] for g in games for s in ('home','away')})
+    if teams:
+        with ThreadPoolExecutor(max_workers=min(8,len(teams))) as pool:
+            rosters=dict(pool.map(_fetch_roster,teams))
     report=collect(games,rosters,now);save(report)
     print(json.dumps({'status':report['status'],'records':len(report['records']),'coverage':len(report['coverage']),'source':report.get('source'),'reason':report.get('reason')}))
 if __name__=='__main__':main()

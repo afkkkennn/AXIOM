@@ -1,6 +1,7 @@
 """Separate Alpha.8 prospective player runner. No writes to production ledgers."""
 import datetime as dt
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pandas as pd
 import requests
@@ -66,12 +67,16 @@ def run():
     o={t:g[['Min',*STATS]].to_numpy(float)[-200:] for t,g in hist.groupby('Opp')}
     league=hist[['Min',*STATS]].to_numpy(float)[-3000:]
     rosters={}
-    for team in sorted({g[k] for g in games for k in ('home','away')}):
+    teams=sorted({g[k] for g in games for k in ('home','away')})
+    def _load_roster(team):
         try:
             rr=get(ROSTER.format(team=ESPN_ABBR.get(team,team).lower()))
-            rosters[team]=roster_players(rr.json())
+            return team,roster_players(rr.json())
         except (requests.RequestException,ValueError,KeyError):
-            rosters[team]={}
+            return team,{}
+    if teams:
+        with ThreadPoolExecutor(max_workers=min(8,len(teams))) as tp:
+            rosters=dict(tp.map(_load_roster,teams))
     report=collect_official(games,rosters,dt.datetime.now(UTC))
     save_official(report)
     coverage={(r['game_id'],r['team']):r for r in report['coverage']}
@@ -84,6 +89,9 @@ def run():
             raw=source(season,'injury_report',manifest,dynamic=True);idx=index_reports(raw)
         except (requests.RequestException,ValueError,KeyError) as e:
             skips.append({'reason':'Injury archive unavailable: '+type(e).__name__})
+    recent_window=current[current.Date>=today-pd.Timedelta(days=21)]
+    latest_team=hist.drop_duplicates('pid',keep='last').set_index('pid').Team.to_dict()
+    eligible_by_team={t:set(grp['Player ID'].map(key)) for t,grp in recent_window.groupby('Team')}
     for g in games:
         for team,opp in [(g['home'],g['away']),(g['away'],g['home'])]:
             roster=rosters[team];statuses={};report_at=None;unmatched=0;fresh=False
@@ -127,10 +135,7 @@ def run():
                                 report_at_utc=report_at.isoformat(),**values,
                                 team_margin_proxy=scenario['margin_proxy_mean'],infeasible_count=scenario['infeasible_count']))
                 except ValueError as e:skips.append({'game_id':g['game_id'],'team':team,'reason':str(e)})
-            recent=current[current.Team.eq(team)]
-            eligible=set(recent[recent.Date>=today-pd.Timedelta(days=21)]['Player ID'].map(key))
-            latest_team=hist.drop_duplicates('pid',keep='last').set_index('pid').Team
-            eligible={p for p in eligible if latest_team.get(p)==team}
+            eligible={p for p in eligible_by_team.get(team,set()) if latest_team.get(p)==team}
             for pid in set(roster)&eligible&set(h):
                 if len(h[pid])<5 or statuses.get(pid)=='out':continue
                 mi,pr=conditional_projection(h[pid],o.get(opp,[]),league)

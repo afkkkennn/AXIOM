@@ -3,6 +3,7 @@ Verify team membership using roster responses. Never infer active from missing i
 Withdraw known inactive players; do not automatically allocate extra usage/minutes.
 """
 import datetime as dt,hashlib,io,json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from collections import defaultdict
 import numpy as np
@@ -10,7 +11,7 @@ import pandas as pd
 import requests
 from axiom.historical import HASHES,fetch,normalize,player_benchmark,REPO
 from axiom.ingest import git_blob_sha
-from axiom.live import schedule,get,ET,UTC,ALIASES
+from axiom.live import schedule,get,ET,UTC,ALIASES,_fetch_current_parquet
 from axiom.simulation import player_draws
 MODEL='alpha.7-opponent-conditional'
 STATS=['Pts','REB','AST','3PM']
@@ -38,12 +39,9 @@ def injury_players(obj):
             if pid is not None and i.get('status'):rows[key(pid)]=str(i['status'])
     return rows
 def current_boxes(season):
-    api=f'https://api.github.com/repos/{REPO}';ref=get(api+'/git/ref/heads/main').json()['object']['sha'];tree=get(api+f'/git/trees/{ref}',params={'recursive':'1'}).json()['tree']
-    path=f'nba/player_box/parquet/player_box_{season}.parquet';obj=next(x for x in tree if x['path']==path)
-    url=f'https://raw.githubusercontent.com/{REPO}/{ref}/{path}';raw=get(url).content
-    if git_blob_sha(raw)!=obj['sha']:raise ValueError('Player data hash mismatch')
+    raw,url,sha=_fetch_current_parquet('player_box',season)
     d=normalize(pd.read_parquet(io.BytesIO(raw)),season,'player_box')
-    return d,dict(url=url,git_blob=obj['sha'],sha256=hashlib.sha256(raw).hexdigest())
+    return d,dict(url=url,git_blob=sha,sha256=hashlib.sha256(raw).hexdigest())
 def conditional_projection(h,o,l):
     r=np.asarray(h,dtype=float)[-30:];recent=r[-8:]
     if len(r)<5 or (r[:,0]<=0).any():raise ValueError('Insufficient prior appearances')
@@ -70,23 +68,31 @@ def main():
     h={pid:g[['Min',*STATS]].to_numpy(float)[-30:] for pid,g in history.groupby('pid')}
     o={t:g[['Min',*STATS]].to_numpy(float)[-200:] for t,g in history.groupby('Opp')}
     l=history[['Min',*STATS]].to_numpy(float)[-3000:];recent=current.sort_values('Date').assign(pid=lambda x:x['Player ID'].map(key)).drop_duplicates('pid',keep='last').set_index('pid')
+    recent_team=recent['Team'].to_dict();recent_date=recent['Date'].to_dict()
     try:
         ir=get(INJURIES);inj=injury_players(ir.json());inj_note='ESPN secondary injury feed; absent entries are unverified';inj_hash=hashlib.sha256(ir.content).hexdigest()
     except (requests.RequestException,ValueError,TypeError):
         inj={};inj_note='Secondary injury source unavailable';inj_hash=None
     rosters={};roster_refs={}
-    for t in sorted({g[s] for g in games for s in ['home','away']}):
+    teams=sorted({g[s] for g in games for s in ['home','away']})
+    def _load_roster(t):
         url=ROSTER.format(team=ESPN_ABBR.get(t,t).lower())
         try:
             rr=get(url);players=roster_players(rr.json())
             if not players:raise ValueError('Empty roster')
-            rosters[t]=players;roster_refs[t]={'url':url,'sha256':hashlib.sha256(rr.content).hexdigest()}
-        except (requests.RequestException,ValueError,TypeError) as e:skips.append({'team':t,'reason':f'Roster unavailable: {type(e).__name__}'})
+            return t,players,{'url':url,'sha256':hashlib.sha256(rr.content).hexdigest()},None
+        except (requests.RequestException,ValueError,TypeError) as e:
+            return t,None,None,{'team':t,'reason':f'Roster unavailable: {type(e).__name__}'}
+    if teams:
+        with ThreadPoolExecutor(max_workers=min(8,len(teams))) as tp:
+            for t,players,ref,err in tp.map(_load_roster,teams):
+                if err:skips.append(err)
+                else:rosters[t]=players;roster_refs[t]=ref
     ledger=Path('tracking/player_predictions.csv');previous=pd.read_csv(ledger,dtype={'player_id':str,'game_id':str}) if ledger.exists() else pd.DataFrame(columns=FIELDS);seen=set(previous.forecast_id);new=[]
     for g in games:
         for t,opp in [(g['home'],g['away']),(g['away'],g['home'])]:
             for pid,name in rosters.get(t,{}).items():
-                if pid not in h or pid not in recent.index or recent.loc[pid,'Team']!=t or (today-recent.loc[pid,'Date']).days>21:continue
+                if pid not in h or pid not in recent_team or recent_team[pid]!=t or (today-recent_date[pid]).days>21:continue
                 if len(h[pid])<5:continue
                 status=inj.get(pid,'UNVERIFIED')
                 if status.lower() in ('out','suspension','suspended'):skips.append({'game_id':g['game_id'],'player_id':pid,'reason':f'Secondary source: {status}'});continue

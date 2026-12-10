@@ -1,7 +1,7 @@
 """Pinned multi-season data and chronological model comparisons.
 Split/fixed model specifications declared before running the test.
 """
-import argparse,hashlib,io,json
+import argparse,hashlib,io,json,os
 from pathlib import Path
 from collections import defaultdict,deque
 from itertools import groupby
@@ -29,12 +29,34 @@ ALIASES={'GS':'GSW','NY':'NYK','NO':'NOP','SA':'SAS','UTAH':'UTA','WSH':'WAS','B
 T_MAP={'team_score':'Pts','field_goals_made':'FGM','field_goals_attempted':'FGA','three_point_field_goals_made':'3PM','free_throws_made':'FTM','free_throws_attempted':'FTA','offensive_rebounds':'OREB','defensive_rebounds':'DREB','total_turnovers':'TOV'}
 P_MAP={'athlete_id':'Player ID','minutes':'Min','points':'Pts','rebounds':'REB','assists':'AST','three_point_field_goals_made':'3PM'}
 PRIOR=np.array([0,.54,.13,.25,.20,225,.54,.13,.25,.20])
+_SESSION=None
+def _session():
+    global _SESSION
+    if _SESSION is None:_SESSION=requests.Session()
+    return _SESSION
+def _cache_dir():
+    v=os.environ.get('AXIOM_CACHE_DIR')
+    if v in ('0','off','false','none'):return None
+    return Path(v) if v else Path.home()/'.cache'/'axiom'
 def fetch(y,kind,manifest):
     path=f'nba/{kind}/parquet/{kind}_{y}.parquet';url=f'https://raw.githubusercontent.com/{REPO}/{REF}/{path}'
-    r=requests.get(url,timeout=(15,90));r.raise_for_status();raw=r.content
-    actual=git_blob_sha(raw);expected=HASHES[y][kind=='player_box']
-    if actual!=expected:raise ValueError(f'Hash mismatch {path}: {actual} != {expected}')
-    manifest.append(dict(url=url,sha256=hashlib.sha256(raw).hexdigest(),git_blob=actual));return pd.read_parquet(io.BytesIO(raw))
+    expected=HASHES[y][kind=='player_box']
+    cdir=_cache_dir()
+    cpath=cdir/f'{kind}_{y}_{expected}.parquet' if cdir else None
+    raw=None
+    if cpath and cpath.exists():
+        data=cpath.read_bytes()
+        if git_blob_sha(data)==expected:raw=data
+    if raw is None:
+        r=_session().get(url,timeout=(15,90));r.raise_for_status();raw=r.content
+        actual=git_blob_sha(raw)
+        if actual!=expected:raise ValueError(f'Hash mismatch {path}: {actual} != {expected}')
+        if cpath:
+            try:
+                cdir.mkdir(parents=True,exist_ok=True)
+                tmp=cpath.with_suffix('.tmp');tmp.write_bytes(raw);tmp.replace(cpath)
+            except OSError:pass
+    manifest.append(dict(url=url,sha256=hashlib.sha256(raw).hexdigest(),git_blob=expected));return pd.read_parquet(io.BytesIO(raw))
 
 def normalize(d,y,kind):
     d=d[d.season_type.astype(str).isin(['2','Regular Season'])].copy()
@@ -115,17 +137,24 @@ def player_benchmark(p):
     hist=defaultdict(lambda:deque(maxlen=30));opps=defaultdict(lambda:deque(maxlen=200));league=deque(maxlen=3000);rows=[]
     cols=['Pts','REB','AST','3PM']
     for dt,g in p.sort_values('Date').groupby('Date',sort=True):
-        pending=[]
+        pending=[];lrate=None;adj_cache={}
+        dt_str=str(dt.date())
         for x in g[['Season','Player ID','Team','Opp','Min',*cols]].itertuples(index=False,name=None):
-            sy,pid,team,opp,mi,*st=x;z=np.array(st,dtype=float);h=np.array(hist[pid])
-            if sy==2026 and len(h)>=5:
+            sy,pid,team,opp,mi,*st=x;z=np.array(st,dtype=float)
+            if sy==2026 and len(hist[pid])>=5:
+                h=np.array(hist[pid])
                 recent=h[-8:];base=h[:,1:].mean(0);mins=.6*recent[:,0].mean()+.4*h[:,0].mean()
                 rate=mins*(.6*recent[:,1:].sum(0)/recent[:,0].sum()+.4*h[:,1:].sum(0)/h[:,0].sum())
-                l=np.array(league);o=np.array(opps[opp]);adjust=np.ones(4)
-                if len(l)>=200 and len(o)>=30:
-                    lrate=l[:,1:].sum(0)/l[:,0].sum();orate=(o[:,1:].sum(0)+900*lrate)/(o[:,0].sum()+900)
-                    adjust=np.clip(orate/np.maximum(lrate,1e-6),.85,1.15)
-                rows.append([str(dt.date()),pid,mi,*z,*base,*rate,*(rate*adjust)])
+                adjust=adj_cache.get(opp)
+                if adjust is None:
+                    adjust=np.ones(4)
+                    if len(league)>=200 and len(opps[opp])>=30:
+                        if lrate is None:
+                            l=np.array(league);lrate=l[:,1:].sum(0)/l[:,0].sum()
+                        o=np.array(opps[opp]);orate=(o[:,1:].sum(0)+900*lrate)/(o[:,0].sum()+900)
+                        adjust=np.clip(orate/np.maximum(lrate,1e-6),.85,1.15)
+                    adj_cache[opp]=adjust
+                rows.append([dt_str,pid,mi,*z,*base,*rate,*(rate*adjust)])
             pending.append((pid,opp,np.r_[mi,z]))
         for pid,opp,vec in pending:hist[pid].append(vec);opps[opp].append(vec);league.append(vec)
     names=['date','player_id','minutes']+[f'{k}_{m}' for m in ['actual','average','rate','opponent'] for k in cols]

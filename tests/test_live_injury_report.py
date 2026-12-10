@@ -19,6 +19,15 @@ def test_carry_cells_and_submission():
     assert {r['player_id'] for r in rec}=={'10','11','12'}
     assert all(r['submission']=='submitted' for r in cov)
     assert player_key('Udeh Jr., Ernest')==player_key('Ernest Udeh Jr.')
+def test_compact_pdf_tokens():
+    cells=[
+      ['12/10/2026','07:00(ET)','CHI@ORL','ChicagoBulls','Giddey,Josh','Probable','Hamstring'],
+      ['','','','OrlandoMagic','NOINJURIESTOREPORT','',''],
+      ['12/11/2026','08:00(ET)','SAS@BOS','SanAntonioSpurs','NOTYETSUBMITTED','','']]
+    rows=parse_cells(cells)
+    assert rows[0]['team']=='CHI'
+    assert rows[1]['team']=='ORL' and rows[1]['status']=='no_injuries_reported'
+    assert rows[2]['team']=='SAS' and rows[2]['status']=='not_submitted'
 def test_reject_unresolved_team():
     with pytest.raises(ValueError):
         parse_cells([['12/01/2026','07:00 (ET)','IND@CLE','','A, B','Out','']])

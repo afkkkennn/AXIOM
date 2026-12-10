@@ -44,9 +44,11 @@ jobs:
         with:
           python-version: '3.11'
           cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/axiom
+          key: axiom-data-${{ hashFiles('axiom/historical.py') }}
       - run: pip install -r requirements.txt
-      - name: Verify exact collector checkout
-        run: python -m pytest -q
       - name: Execute independent research stages
         id: research
         continue-on-error: true

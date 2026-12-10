@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AXIOM Alpha.8 — NBA Forecasting Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">A8</div>
+        <div>
+          <div class="brand-title">AXIOM</div>
+          <div class="brand-sub">Alpha.8 Research</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Dashboard navigation">
+        <button class="nav-item active" data-view="overview">Overview</button>
+        <button class="nav-item" data-view="games">Games &amp; Forecasts</button>
+        <button class="nav-item" data-view="props">Player Props</button>
+        <button class="nav-item" data-view="injuries">Injury Report</button>
+        <button class="nav-item" data-view="performance">Performance &amp; Health</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="source-pill" id="source-pill">Connecting...</div>
+        <div class="meta-note">Public research ledger. Not wagering advice.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="page-title">Overview</h1>
+          <div class="page-sub" id="last-updated">Loading latest Alpha.8 data...</div>
+        </div>
+        <div class="topbar-actions">
+          <select id="source-select" class="select-input" title="Data source">
+            <option value="auto">Source: Auto</option>
+            <option value="github">Source: GitHub (Live)</option>
+            <option value="local">Source: Local</option>
+          </select>
+          <button class="btn" id="refresh-btn">Refresh</button>
+        </div>
+      </header>
+
+      <div id="error-banner" class="banner hidden"></div>
+
+      <section class="view active" id="view-overview"></section>
+      <section class="view" id="view-games"></section>
+      <section class="view" id="view-props"></section>
+      <section class="view" id="view-injuries"></section>
+      <section class="view" id="view-performance"></section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

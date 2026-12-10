@@ -356,20 +356,20 @@ function renderCalibrationSvg(bins) {
   const dots = bins
     .map(
       (b) =>
-        `<circle cx="${x(b.forecast)}" cy="${y(b.observed)}" r="4.5" fill="#087c62"><title>Forecast ${fmtPct(
+        `<circle cx="${x(b.forecast)}" cy="${y(b.observed)}" r="4.5" fill="var(--accent)"><title>Forecast ${fmtPct(
           b.forecast
         )} vs Observed ${fmtPct(b.observed)} (n=${b.n})</title></circle>`
     )
     .join("");
   return `
     <svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Calibration chart: predicted chance compared with actual outcome rate" style="max-width:${w}px">
-      <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${pad}" stroke="#9aa9a2" stroke-dasharray="4 4" />
-      <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#aab7b1" />
-      <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h - pad}" stroke="#aab7b1" />
-      <polyline fill="none" stroke="#087c62" stroke-width="2" points="${pts}" />
+      <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${pad}" stroke="var(--chart-grid)" stroke-dasharray="4 4" />
+      <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="var(--chart-grid)" />
+      <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h - pad}" stroke="var(--chart-grid)" />
+      <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts}" />
       ${dots}
-      <text x="${w / 2}" y="${h - 6}" fill="#65756e" font-size="11" text-anchor="middle">Predicted chance</text>
-      <text x="12" y="${h / 2}" fill="#65756e" font-size="11" text-anchor="middle" transform="rotate(-90 12 ${h / 2})">Actual rate</text>
+      <text x="${w / 2}" y="${h - 6}" fill="var(--chart-text)" font-size="11" text-anchor="middle">Predicted chance</text>
+      <text x="12" y="${h / 2}" fill="var(--chart-text)" font-size="11" text-anchor="middle" transform="rotate(-90 12 ${h / 2})">Actual rate</text>
     </svg>
   `;
 }

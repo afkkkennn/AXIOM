@@ -1,18 +1,20 @@
 :root {
-  color-scheme: light;
-  --bg: #f4f7f6;
-  --panel: #ffffff;
-  --panel-2: #eef3f1;
-  --border: #dfe8e4;
-  --text: #172620;
-  --muted: #65756e;
-  --accent: #087c62;
-  --accent-strong: #06644f;
-  --green: #157347;
-  --amber: #996000;
-  --red: #b42318;
+  color-scheme: dark;
+  --bg: #0b1210;
+  --panel: #121c18;
+  --panel-2: #1a2822;
+  --border: #2a3d34;
+  --text: #e6f0eb;
+  --muted: #a0b2a8;
+  --accent: #59d6a5;
+  --accent-strong: #8cebc0;
+  --green: #83ddb0;
+  --amber: #f2c56b;
+  --red: #ff9a90;
+  --chart-grid: #70877c;
+  --chart-text: #a0b2a8;
   --radius: 16px;
-  --shadow: 0 8px 26px rgba(27, 53, 42, 0.045);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
 }
 
 * { box-sizing: border-box; }
@@ -36,8 +38,8 @@ button, input, select { font: inherit; }
   transform: translateY(-160%);
   border-radius: 8px;
   padding: 10px 14px;
-  background: var(--text);
-  color: #fff;
+  background: var(--accent);
+  color: #07120e;
 }
 .skip-link:focus { transform: translateY(0); }
 
@@ -54,7 +56,7 @@ button, input, select { font: inherit; }
   min-height: 82px;
   padding: 12px max(24px, calc((100vw - 1440px) / 2));
   border-bottom: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(18, 28, 24, 0.94);
   backdrop-filter: blur(16px);
 }
 
@@ -65,8 +67,8 @@ button, input, select { font: inherit; }
   height: 42px;
   place-items: center;
   border-radius: 13px;
-  background: linear-gradient(140deg, #c5f0df, #d6e8df);
-  color: var(--accent-strong);
+  background: linear-gradient(140deg, #244f40, #1a3b31);
+  color: var(--accent);
   font-size: 14px;
   font-weight: 850;
   letter-spacing: -0.04em;
@@ -89,15 +91,15 @@ button, input, select { font: inherit; }
   transition: background-color 140ms ease, color 140ms ease;
 }
 .nav-item:hover { background: var(--panel-2); color: var(--text); }
-.nav-item.active { background: #e7f4ee; color: var(--accent-strong); }
+.nav-item.active { background: #1c3b2e; color: #a4f0ce; }
 
 .header-meta { display: flex; align-items: center; gap: 10px; }
 .source-pill {
   padding: 6px 10px;
-  border: 1px solid #d5e9df;
+  border: 1px solid #315b48;
   border-radius: 999px;
-  background: #eff8f3;
-  color: var(--accent-strong);
+  background: #163126;
+  color: #98e9c2;
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
@@ -118,7 +120,7 @@ button, input, select { font: inherit; }
 }
 .page-title { margin: 0; font-size: clamp(25px, 3vw, 32px); line-height: 1.2; letter-spacing: -0.04em; }
 .page-sub { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
-.last-updated { margin: 5px 0 0; color: #7d8b85; font-size: 12px; }
+.last-updated { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
 .topbar-actions { display: flex; align-items: center; gap: 9px; }
 
 .btn, .select-input, .text-input {
@@ -131,22 +133,22 @@ button, input, select { font: inherit; }
   font-size: 13px;
 }
 .btn { font-weight: 700; cursor: pointer; transition: 140ms ease; }
-.btn:hover { border-color: #b7d8ca; background: #f2faf6; color: var(--accent-strong); }
+.btn:hover { border-color: #4e9677; background: #193429; color: #adf1d0; }
 .select-input, .text-input { max-width: 100%; }
 .select-input { cursor: pointer; }
 .text-input { min-width: 210px; }
 button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
-  outline: 3px solid rgba(8, 124, 98, 0.3);
+  outline: 3px solid rgba(89, 214, 165, 0.7);
   outline-offset: 2px;
 }
 
 .banner {
   margin-bottom: 20px;
   padding: 13px 16px;
-  border: 1px solid #f0c6c1;
+  border: 1px solid #70403b;
   border-radius: 12px;
-  background: #fff3f1;
-  color: #8d241a;
+  background: #311d1c;
+  color: #ffb3aa;
   font-size: 13px;
 }
 .hidden { display: none; }
@@ -174,10 +176,10 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 .dashboard-note {
   margin: 0 0 22px;
   padding: 12px 15px;
-  border-left: 3px solid #8bc9ae;
+  border-left: 3px solid #66b68d;
   border-radius: 0 10px 10px 0;
-  background: #edf6f1;
-  color: #496458;
+  background: #16281f;
+  color: #aac9b5;
   font-size: 12px;
 }
 
@@ -200,7 +202,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 .game-head { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 11px; }
 .matchup-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px; font-weight: 750; }
 .prob-bar { display: flex; height: 8px; overflow: hidden; border-radius: 999px; background: var(--panel-2); }
-.prob-away { background: #b5c3bd; }
+.prob-away { background: #75877f; }
 .prob-home { background: var(--accent); }
 .prob-labels { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; }
 .model-rows { display: flex; flex-direction: column; gap: 7px; padding-top: 11px; border-top: 1px solid var(--border); }
@@ -216,17 +218,17 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
   line-height: 1.4;
   white-space: nowrap;
 }
-.badge-ok { background: #e8f5ed; color: var(--green); }
-.badge-warn { background: #fff5df; color: var(--amber); }
-.badge-err { background: #fff0ee; color: var(--red); }
+.badge-ok { background: #183527; color: var(--green); }
+.badge-warn { background: #392f1c; color: var(--amber); }
+.badge-err { background: #3a2220; color: var(--red); }
 .badge-muted { background: var(--panel-2); color: var(--muted); }
 
 .table-wrap { max-width: 100%; overflow-x: auto; border-radius: 8px; }
 table { width: 100%; border-collapse: collapse; font-size: 12px; }
-th, td { padding: 11px 12px; border-bottom: 1px solid #edf1ef; text-align: left; white-space: nowrap; }
+th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
 th { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: 0.055em; text-transform: uppercase; }
 tbody tr:last-child td { border-bottom: 0; }
-tr:hover td { background: #f7faf8; }
+tr:hover td { background: var(--panel-2); }
 td strong { font-weight: 700; }
 
 .chart-box { width: 100%; overflow-x: auto; }

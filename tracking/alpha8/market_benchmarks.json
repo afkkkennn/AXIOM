@@ -521,7 +521,7 @@
       "model_brier": 0.2283912931818777,
       "model_log_loss": 0.6541814698750068,
       "market_brier": 0.21948298966333712,
-      "market_log_loss": 0.636102314579816
+      "market_log_loss": 0.6361023145798161
     },
     "alpha.8-adaptive-shadow:betrivers:spreads": {
       "matched": 12,
@@ -1727,5 +1727,5 @@
     }
   },
   "warning": "Matched pre-forecast quotes only; player probabilities conditional on observed appearance. No staking or profitability evaluation.",
-  "eligible_quote_rows": 16388
+  "eligible_quote_rows": 18633
 }

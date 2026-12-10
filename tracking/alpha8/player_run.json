@@ -1,5 +1,5 @@
 {
-  "props_generated": 10472,
+  "props_generated": 11200,
   "rotations_generated": 0,
   "skips": [
     {
@@ -131,10 +131,20 @@
       "game_id": "espn:401937117",
       "team": "HOU",
       "reason": "No fresh submitted report; no injury adjustment"
+    },
+    {
+      "game_id": "espn:401909456",
+      "team": "BOS",
+      "reason": "No fresh submitted report; no injury adjustment"
+    },
+    {
+      "game_id": "espn:401909456",
+      "team": "SAS",
+      "reason": "No fresh submitted report; no injury adjustment"
     }
   ],
   "source": {
-    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/f33b442427f582a0e37e6347fc97da883d48eda5/nba/player_box/parquet/player_box_2027.parquet",
+    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/374d714fd59fa312a18f4a4044d91d4533b8d1bd/nba/player_box/parquet/player_box_2027.parquet",
     "git_blob": "83e2dcd5fbec3792f44d8cda2d097723027ece78",
     "sha256": "d231bbda42d4f93f66fac9d7b007f1a5a9800543324afef29ca1e97bb7395dea"
   },
@@ -155,10 +165,10 @@
       "git_blob": "121dcfd61ab4221c357e142d18b73a1cec14723c"
     },
     {
-      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-data/1601d0fa8654dd1b971ef93d9fb8b6742da8e878/nba_stats/injury_report/parquet/injury_report_2027.parquet",
-      "git_blob": "481c1cdc24d1df120b0c162beccc3dfba080fbcc",
-      "sha256": "2518aab0a13bf971602c1f414b05c16cbc3e55d37bf5d13116d4513d2499aff3",
-      "retrieved_at_utc": "2026-12-09T20:53:44.346895+00:00"
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-data/b6b5f77e4b1fec90795448603a37bc385521074d/nba_stats/injury_report/parquet/injury_report_2027.parquet",
+      "git_blob": "b3ebad01ed85fa6fd721180619129922c408ad0e",
+      "sha256": "59bd6ff4bd79c5c05a72b69352d3f95f9eae119d08aa334146eb159db705b478",
+      "retrieved_at_utc": "2026-12-10T14:27:58.793322+00:00"
     }
   ],
   "warning": "Conditional props; rotation proxy not added to champion"

@@ -3,55 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AXIOM Alpha.8 — NBA Forecasting Dashboard</title>
+  <meta name="theme-color" content="#f4f7f6">
+  <meta name="description" content="A clear, public view of AXIOM's NBA forecasts, player props, injury reports, and model performance.">
+  <title>AXIOM — NBA forecast tracker</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to dashboard</a>
   <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
+    <header class="sidebar">
       <div class="brand">
-        <div class="brand-mark">A8</div>
+        <div class="brand-mark" aria-hidden="true">A8</div>
         <div>
           <div class="brand-title">AXIOM</div>
-          <div class="brand-sub">Alpha.8 Research</div>
+          <div class="brand-sub">NBA forecast tracker</div>
         </div>
       </div>
       <nav class="nav" aria-label="Dashboard navigation">
-        <button class="nav-item active" data-view="overview">Overview</button>
-        <button class="nav-item" data-view="games">Games &amp; Forecasts</button>
-        <button class="nav-item" data-view="props">Player Props</button>
-        <button class="nav-item" data-view="injuries">Injury Report</button>
-        <button class="nav-item" data-view="performance">Performance &amp; Health</button>
+        <button class="nav-item active" data-view="overview" aria-current="page" aria-controls="view-overview">Overview</button>
+        <button class="nav-item" data-view="games" aria-controls="view-games">Games</button>
+        <button class="nav-item" data-view="props" aria-controls="view-props">Player props</button>
+        <button class="nav-item" data-view="injuries" aria-controls="view-injuries">Injuries</button>
+        <button class="nav-item" data-view="performance" aria-controls="view-performance">Model health</button>
       </nav>
-      <div class="sidebar-footer">
+      <div class="header-meta">
         <div class="source-pill" id="source-pill">Connecting...</div>
-        <div class="meta-note">Public research ledger. Not wagering advice.</div>
+        <div class="meta-note">Public research · Not betting advice</div>
       </div>
-    </aside>
+    </header>
 
-    <main class="main">
+    <main class="main" id="main-content">
       <header class="topbar">
         <div>
           <h1 class="page-title" id="page-title">Overview</h1>
-          <div class="page-sub" id="last-updated">Loading latest Alpha.8 data...</div>
+          <p class="page-sub" id="view-description">A clear snapshot of the latest forecasts and how the model is performing.</p>
+          <p class="last-updated" id="last-updated" aria-live="polite">Loading latest data...</p>
         </div>
         <div class="topbar-actions">
-          <select id="source-select" class="select-input" title="Data source">
-            <option value="auto">Source: Auto</option>
-            <option value="github">Source: GitHub (Live)</option>
-            <option value="local">Source: Local</option>
+          <select id="source-select" class="select-input" aria-label="Choose data source">
+            <option value="auto">Automatic source</option>
+            <option value="github">GitHub live data</option>
+            <option value="local">Local data</option>
           </select>
-          <button class="btn" id="refresh-btn">Refresh</button>
+          <button class="btn" id="refresh-btn" type="button">Refresh data</button>
         </div>
       </header>
 
-      <div id="error-banner" class="banner hidden"></div>
+      <div id="error-banner" class="banner hidden" role="alert"></div>
 
-      <section class="view active" id="view-overview"></section>
-      <section class="view" id="view-games"></section>
-      <section class="view" id="view-props"></section>
-      <section class="view" id="view-injuries"></section>
-      <section class="view" id="view-performance"></section>
+      <section class="view active" id="view-overview" aria-labelledby="page-title"></section>
+      <section class="view" id="view-games" aria-labelledby="page-title" hidden></section>
+      <section class="view" id="view-props" aria-labelledby="page-title" hidden></section>
+      <section class="view" id="view-injuries" aria-labelledby="page-title" hidden></section>
+      <section class="view" id="view-performance" aria-labelledby="page-title" hidden></section>
     </main>
   </div>
   <script src="app.js"></script>

@@ -29,42 +29,9 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
-  collect:
+  collection-disabled:
     if: github.event_name != 'pull_request'
     needs: tests
-    permissions:
-      contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 75
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: research/alpha8-live-validation
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-          cache: pip
-      - run: pip install -r requirements.txt
-      - name: Verify exact collector checkout
-        run: python -m pytest -q
-      - name: Execute independent research stages
-        id: research
-        continue-on-error: true
-        env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          ODDS_PROP_EVENT_LIMIT: ${{ vars.ODDS_PROP_EVENT_LIMIT || '4' }}
-        run: |
-          export AXIOM_CHECKOUT_SHA="$(git rev-parse HEAD)"
-          python -m axiom.alpha8_operations
-      - name: Persist partial and successful research results
-        run: |
-          git config user.name "axiom-research[bot]"
-          git config user.email "axiom-research[bot]@users.noreply.github.com"
-          git add -- tracking/alpha8
-          if ! git diff --cached --quiet; then
-            git commit -m "Record isolated prospective Alpha.8 research"
-            git push origin HEAD:refs/heads/research/alpha8-live-validation
-          fi
-      - name: Flag incomplete collection
-        if: steps.research.outcome != 'success'
-        run: exit 1
+      - run: echo "::warning::Alpha.8 collection is intentionally disabled until axiom.alpha8_operations and its tests exist."

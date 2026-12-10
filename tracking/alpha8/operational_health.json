@@ -1,49 +1,49 @@
 {
-  "started_at": "2026-12-10T15:00:43.365774+00:00",
-  "finished_at": "2026-12-10T15:01:47.908997+00:00",
-  "code_revision": "312a224c7b7a0ccfd4d5c57d6ba12fe661706c90",
+  "started_at": "2026-12-10T15:02:43.576707+00:00",
+  "finished_at": "2026-12-10T15:03:26.904479+00:00",
+  "code_revision": "705981c81bb3297ebb7cc29e0ee8fb8c69d853c2",
   "stages": [
     {
       "stage": "odds",
-      "started_at": "2026-12-10T15:00:43.365786+00:00",
+      "started_at": "2026-12-10T15:02:43.576722+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-10T15:00:45.987335+00:00"
+      "finished_at": "2026-12-10T15:02:45.948148+00:00"
     },
     {
       "stage": "teams",
-      "started_at": "2026-12-10T15:00:45.987358+00:00",
+      "started_at": "2026-12-10T15:02:45.948173+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-10T15:01:30.919083+00:00"
+      "finished_at": "2026-12-10T15:03:18.287203+00:00"
     },
     {
       "stage": "settlement",
-      "started_at": "2026-12-10T15:01:30.919106+00:00",
+      "started_at": "2026-12-10T15:03:18.287228+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-10T15:01:32.187723+00:00"
+      "finished_at": "2026-12-10T15:03:19.205668+00:00"
     },
     {
       "stage": "players",
-      "started_at": "2026-12-10T15:01:32.187747+00:00",
+      "started_at": "2026-12-10T15:03:19.205694+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-10T15:01:45.989726+00:00"
+      "finished_at": "2026-12-10T15:03:25.386539+00:00"
     },
     {
       "stage": "markets",
-      "started_at": "2026-12-10T15:01:45.989750+00:00",
+      "started_at": "2026-12-10T15:03:25.386567+00:00",
       "status": "ok",
       "returncode": 0,
-      "finished_at": "2026-12-10T15:01:47.908973+00:00"
+      "finished_at": "2026-12-10T15:03:26.904452+00:00"
     }
   ],
   "odds": {
     "status": "captured",
-    "captured_rows": 2205,
+    "captured_rows": 2226,
     "unmatched_events": 0,
-    "remaining_quota": "197",
+    "remaining_quota": "174",
     "errors": [],
     "source": "https://api.the-odds-api.com/v4/sports/basketball_nba"
   },
@@ -319,7 +319,13 @@
     ],
     "warning": "Correlated thresholds; not independent observations or betting hit rate"
   },
-  "rotation_performance": null,
+  "rotation_performance": {
+    "registered": 43,
+    "observed_appearances": 0,
+    "conditional_minutes_mae": null,
+    "conditional_sample": 0,
+    "warning": "Unobserved rows are not confirmed DNP; cannot score unconditional availability yet"
+  },
   "market_benchmarks": {
     "status": "quotes_available",
     "team": {
@@ -2049,7 +2055,7 @@
       }
     },
     "warning": "Matched pre-forecast quotes only; player probabilities conditional on observed appearance. No staking or profitability evaluation.",
-    "eligible_quote_rows": 20838
+    "eligible_quote_rows": 23064
   },
   "status": "completed"
 }

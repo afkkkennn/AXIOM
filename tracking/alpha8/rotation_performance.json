@@ -1,0 +1,7 @@
+{
+  "registered": 43,
+  "observed_appearances": 0,
+  "conditional_minutes_mae": null,
+  "conditional_sample": 0,
+  "warning": "Unobserved rows are not confirmed DNP; cannot score unconditional availability yet"
+}

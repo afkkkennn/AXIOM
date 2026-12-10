@@ -1727,5 +1727,5 @@
     }
   },
   "warning": "Matched pre-forecast quotes only; player probabilities conditional on observed appearance. No staking or profitability evaluation.",
-  "eligible_quote_rows": 20838
+  "eligible_quote_rows": 23064
 }

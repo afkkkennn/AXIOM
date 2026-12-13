@@ -30,7 +30,7 @@
   },
   "note": "Not observed is confirmed only when the forecast provides pregame roster evidence, both final team results, and player-box rows for both teams; otherwise it is unavailable or unsettled.",
   "player_data_source": {
-    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/b9301a0e88aeb9ee9662099c7c900d52a3f8b78b/nba/player_box/parquet/player_box_2027.parquet",
+    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/be8448613caca548875dda7bd05a0ba156a744a1/nba/player_box/parquet/player_box_2027.parquet",
     "git_blob": "9ebd87dd505f72bc2bb6362c8b60f27309388f50",
     "sha256": "94a10ab1e1b6766c315d1f0285b758e94e1a44d686361650ffd502e7a7e430eb"
   }

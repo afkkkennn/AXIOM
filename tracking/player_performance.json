@@ -1,11 +1,11 @@
 {
-  "registered": 6646,
+  "registered": 6728,
   "observed_appearances": 4687,
-  "pending_game": 150,
+  "pending_game": 232,
   "not_observed_confirmed": 1809,
   "unavailable_or_unsettled": 0,
   "not_observed": 1809,
-  "pending": 150,
+  "pending": 232,
   "by_stat": {
     "Pts": {
       "mae": 4.5608436694496755,
@@ -30,7 +30,7 @@
   },
   "note": "Not observed is confirmed only when the forecast provides pregame roster evidence, both final team results, and player-box rows for both teams; otherwise it is unavailable or unsettled.",
   "player_data_source": {
-    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/6e478fc578ab1e5d05356aea03c8e9eec350a6f6/nba/player_box/parquet/player_box_2027.parquet",
+    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/720282b44ea94704be836cceda4826dd858276a3/nba/player_box/parquet/player_box_2027.parquet",
     "git_blob": "50f114c3dd30a5b78bf90c760964f4936e8b03a3",
     "sha256": "80a1c4ec1a216971fc366bdafdb90fa153094742b4228fccfbbfba358e566337"
   }

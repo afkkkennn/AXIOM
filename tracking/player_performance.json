@@ -1,11 +1,11 @@
 {
-  "registered": 7348,
+  "registered": 7438,
   "observed_appearances": 4959,
-  "pending_game": 474,
+  "pending_game": 564,
   "not_observed_confirmed": 1915,
   "unavailable_or_unsettled": 0,
   "not_observed": 1915,
-  "pending": 474,
+  "pending": 564,
   "by_stat": {
     "Pts": {
       "mae": 4.558266587382141,

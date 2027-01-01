@@ -1,37 +1,37 @@
 {
-  "registered": 8302,
-  "observed_appearances": 5633,
-  "pending_game": 503,
-  "not_observed_confirmed": 2166,
+  "registered": 8544,
+  "observed_appearances": 5832,
+  "pending_game": 477,
+  "not_observed_confirmed": 2235,
   "unavailable_or_unsettled": 0,
-  "not_observed": 2166,
-  "pending": 503,
+  "not_observed": 2235,
+  "pending": 477,
   "by_stat": {
     "Pts": {
-      "mae": 4.551007391703472,
-      "interval_coverage": 0.8432451624356471
+      "mae": 4.544310280802349,
+      "interval_coverage": 0.8424211248285323
     },
     "REB": {
-      "mae": 1.8561273269596863,
-      "interval_coverage": 0.8711166341203621
+      "mae": 1.8552238649103494,
+      "interval_coverage": 0.8703703703703703
     },
     "AST": {
-      "mae": 1.332801839726463,
-      "interval_coverage": 0.8796378483933961
+      "mae": 1.3330093474090077,
+      "interval_coverage": 0.87980109739369
     },
     "3PM": {
-      "mae": 0.8925908680290542,
-      "interval_coverage": 0.9222439197585656
+      "mae": 0.8903730842233224,
+      "interval_coverage": 0.9218106995884774
     },
     "PRA": {
-      "mae": 5.91996599086923,
-      "interval_coverage": 0.8120007101011895
+      "mae": 5.914740115332747,
+      "interval_coverage": 0.811556927297668
     }
   },
   "note": "Not observed is confirmed only when the forecast provides pregame roster evidence, both final team results, and player-box rows for both teams; otherwise it is unavailable or unsettled.",
   "player_data_source": {
-    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/98a5da2633af1eecb529ab774d3fb2e2a95b8083/nba/player_box/parquet/player_box_2027.parquet",
-    "git_blob": "6cb46acc39f7f1c88bb43544629710ef67a92131",
-    "sha256": "ec4a64ccd53f7addc42554200ae39a1e3be33f9828d832412cd6d831a87cc329"
+    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/56e5b5f8841a3a19fad60eedd93d26f01e18a765/nba/player_box/parquet/player_box_2027.parquet",
+    "git_blob": "98fec4dfbbaadbc72a4dab76f848b8e92ed6b522",
+    "sha256": "074a3ae143a6ec8c8511a0a4a9e2d40398956f8e4e83edcd8e562e38a046d06a"
   }
 }
